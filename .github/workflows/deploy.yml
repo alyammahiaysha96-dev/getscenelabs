@@ -29,12 +29,12 @@ jobs:
             static/tv
             static/studio
 
-      - name: Assemble site (TV at /, studio at /studio/, picks at /picks/) and decode base64 media
+      - name: Assemble site (TV at /, work at /work/, redirect at /studio/, picks at /picks/) and decode base64 media
         run: |
           set -euo pipefail
           mkdir -p site
           cp -r src/static/tv/. site/
-          cp -r src/static/studio site/studio
+          cp -r src/static/studio site/work
           mkdir -p site/picks
           cp -r picks/. site/picks/
           find site -name '*.b64.partaa' -print0 | while IFS= read -r -d '' f; do
