@@ -35,4 +35,14 @@ edit("studio/index.html", [
 ])
 edit("studio/app.js", [(GMAIL, MAIL, True)])
 if "/studio/" not in (site / "index.html").read_text(encoding="utf-8"): sys.exit("studio link not added to index.html")
+
+# Picks (/picks/) — shipped from this repo's picks/ folder
+picks = site / "picks/index.html"
+if not picks.exists():
+    sys.exit("picks page missing at picks/index.html")
+ps = picks.read_text(encoding="utf-8")
+if "https://getscenelabs.com/picks/" not in ps:
+    sys.exit("picks canonical/og URL missing")
+if "https://wa.me/971502701314" not in ps:
+    sys.exit("picks WhatsApp link missing")
 print("patched", site)
