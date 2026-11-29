@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""Adapt the two portfolios (copied from alyammahiaysha96-dev.github.io static/tv and static/studio)
+for https://getscenelabs.com/ (TV at /, studio at /studio/). Idempotent; fails loudly if an anchor is missing."""
+import pathlib, sys
+site = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "site")
+OLD, NEW = "https://alyammahiaysha96-dev.github.io/tv/", "https://getscenelabs.com/"
+GMAIL, MAIL = "alyammahi.aysha96@gmail.com", "hello@getscenelabs.com"
+
+def edit(path, pairs):
+    p = site / path; s = p.read_text(encoding="utf-8")
+    for old, new, required in pairs:
+        if new in s: continue
+        if old not in s:
+            if required: sys.exit(f"anchor missing in {path}: {old[:60]!r}")
+            continue
+        s = s.replace(old, new)
+    p.write_text(s, encoding="utf-8")
+
+# TV (main page)
+edit("index.html", [
+    (OLD, NEW, True),
+    ('<a href="https://www.youtube.com/@scenelabs0" target="_blank" rel="noopener">YouTube</a>\n    </div>',
+     '<a href="https://www.youtube.com/@scenelabs0" target="_blank" rel="noopener">YouTube</a>\n      <a href="/studio/">Studio story &rarr;</a>\n    </div>', True),
+])
+# Studio (/studio/)
+edit("studio/index.html", [
+    ('<meta property="og:image" content="assets/video/poster.jpg">',
+     '<meta property="og:image" content="https://getscenelabs.com/studio/assets/video/poster.jpg">\n<meta property="og:url" content="https://getscenelabs.com/studio/">\n<link rel="canonical" href="https://getscenelabs.com/studio/">', True),
+    (GMAIL, MAIL, True),
+    ('<span data-i18n="foot">Founded by Aaesha Alyammahi</span>',
+     '<span data-i18n="foot">Founded by Aaesha Alyammahi</span>\n  <a href="/" style="color:inherit;text-decoration:none">SceneLabs TV &rarr;</a>', True),
+])
+edit("studio/app.js", [(GMAIL, MAIL, True)])
+print("patched", site)
