@@ -1,0 +1,60 @@
+name: Retrigger Pages TLS certificate
+
+on:
+  workflow_dispatch:
+
+permissions:
+  pages: write
+  contents: read
+
+jobs:
+  retrigger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - name: Reset custom domain and wait for certificate
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          REPO="alyammahiaysha96-dev/getscenelabs"
+          echo "==== current pages config ===="
+          gh api "repos/${REPO}/pages" || true
+
+          echo "==== disable https_enforced ===="
+          gh api -X PUT "repos/${REPO}/pages" --input - <<'JSON' || true
+          {"https_enforced": false, "source": {"branch": "gh-pages", "path": "/"}}
+          JSON
+
+          echo "==== remove custom domain ===="
+          gh api -X PUT "repos/${REPO}/pages" --input - <<'JSON'
+          {"cname": null, "https_enforced": false, "source": {"branch": "gh-pages", "path": "/"}}
+          JSON
+          sleep 20
+
+          echo "==== set custom domain again ===="
+          gh api -X PUT "repos/${REPO}/pages" --input - <<'JSON'
+          {"cname": "getscenelabs.com", "https_enforced": false, "source": {"branch": "gh-pages", "path": "/"}}
+          JSON
+
+          for i in $(seq 1 20); do
+            echo "==== poll ${i}/20 ===="
+            gh api "repos/${REPO}/pages"
+            state="$(gh api "repos/${REPO}/pages" --jq '.https_certificate.state // "none"')"
+            echo "cert state=${state}"
+            if [ "${state}" = "approved" ]; then
+              gh api -X PUT "repos/${REPO}/pages" --input - <<'JSON'
+          {"cname": "getscenelabs.com", "https_enforced": true, "source": {"branch": "gh-pages", "path": "/"}}
+          JSON
+              echo "https_enforced enabled"
+              gh api "repos/${REPO}/pages"
+              exit 0
+            fi
+            if [ "${state}" = "errored" ]; then
+              echo "certificate issuance errored"
+              exit 1
+            fi
+            sleep 120
+          done
+          echo "timed out waiting for the certificate (about 40 minutes)"
+          exit 1
