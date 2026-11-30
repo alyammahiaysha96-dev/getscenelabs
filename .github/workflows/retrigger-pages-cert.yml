@@ -4,50 +4,62 @@ on:
   workflow_dispatch:
 
 permissions:
+  contents: write
   pages: write
-  contents: read
 
 jobs:
   retrigger:
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
-      - name: Reset custom domain and wait for certificate
+      - name: Checkout gh-pages
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+
+      - name: Bounce CNAME and wait for the certificate
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           REPO="alyammahiaysha96-dev/getscenelabs"
-          echo "==== current pages config ===="
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          echo "==== pages before ===="
           gh api "repos/${REPO}/pages" || true
 
-          echo "==== disable https_enforced ===="
-          gh api -X PUT "repos/${REPO}/pages" --input - <<'JSON' || true
-          {"https_enforced": false, "source": {"branch": "gh-pages", "path": "/"}}
-          JSON
+          if [ -f CNAME ]; then
+            git rm CNAME
+            git commit -m "Temporarily remove CNAME to retrigger Pages certificate"
+            git push origin gh-pages
+            echo "CNAME removed"
+          else
+            echo "No CNAME file present"
+          fi
 
-          echo "==== remove custom domain ===="
-          gh api -X PUT "repos/${REPO}/pages" --input - <<'JSON'
-          {"cname": null, "https_enforced": false, "source": {"branch": "gh-pages", "path": "/"}}
-          JSON
+          sleep 45
+
+          echo "getscenelabs.com" > CNAME
+          git add CNAME
+          git commit -m "Restore CNAME getscenelabs.com"
+          git push origin gh-pages
+          echo "CNAME restored"
+
           sleep 20
-
-          echo "==== set custom domain again ===="
-          gh api -X PUT "repos/${REPO}/pages" --input - <<'JSON'
-          {"cname": "getscenelabs.com", "https_enforced": false, "source": {"branch": "gh-pages", "path": "/"}}
-          JSON
+          echo "==== pages after restore ===="
+          gh api "repos/${REPO}/pages" || true
 
           for i in $(seq 1 20); do
             echo "==== poll ${i}/20 ===="
-            gh api "repos/${REPO}/pages"
-            state="$(gh api "repos/${REPO}/pages" --jq '.https_certificate.state // "none"')"
+            gh api "repos/${REPO}/pages" || true
+            state="$(gh api "repos/${REPO}/pages" --jq '.https_certificate.state // "none"' || echo none)"
             echo "cert state=${state}"
             if [ "${state}" = "approved" ]; then
-              gh api -X PUT "repos/${REPO}/pages" --input - <<'JSON'
+              gh api -X PUT "repos/${REPO}/pages" --input - <<'JSON' || true
           {"cname": "getscenelabs.com", "https_enforced": true, "source": {"branch": "gh-pages", "path": "/"}}
           JSON
-              echo "https_enforced enabled"
-              gh api "repos/${REPO}/pages"
+              echo "attempted to enable https_enforced"
               exit 0
             fi
             if [ "${state}" = "errored" ]; then
