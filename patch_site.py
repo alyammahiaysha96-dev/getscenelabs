@@ -21,8 +21,8 @@ if not (site / "index.html").exists():
 hub = (site / "index.html").read_text(encoding="utf-8")
 if 'href="/tv/"' not in hub or 'href="/studio/"' not in hub:
     sys.exit("hub is missing /tv/ or /studio/ doors")
-if "https://alyammahiaysha96-dev.github.io/scenelabs/" not in hub:
-    sys.exit("hub is missing the working Picks URL")
+if "https://go.getscenelabs.com/" not in hub:
+    sys.exit("hub is missing the Picks URL (https://go.getscenelabs.com/)")
 
 # TV (/tv/)
 edit("tv/index.html", [

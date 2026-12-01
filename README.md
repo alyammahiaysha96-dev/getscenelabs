@@ -6,7 +6,7 @@ SceneLabs pages on the custom domain:
 - https://getscenelabs.com/tv/ : SceneLabs TV (remote / channel-switching screening room)
 - https://getscenelabs.com/studio/ : work and contact page (path kept so existing links do not break)
 - https://getscenelabs.com/picks/ : SceneLabs Picks (The Prop Room)
-- https://alyammahiaysha96-dev.github.io/scenelabs/ : Picks on GitHub Pages (use this while custom-domain HTTPS is pending)
+- https://go.getscenelabs.com/ : SceneLabs Picks gateway linked from the hub (own GitHub Pages site, HTTPS enforced)
 
 TV and the work-page source of truth stays in `alyammahiaysha96-dev/alyammahiaysha96-dev.github.io` (`static/tv`, `static/studio`, media stored as base64 parts).
 The hub lives in this repo at `hub/index.html`.
