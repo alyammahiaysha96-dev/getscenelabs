@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SceneLabs Picks · The Prop Room</title>
-<meta name="description" content="Step into the SceneLabs prop room: the real-life versions of our talking characters, and the AI video tools that bring them to life.">
+<meta name="description" content="Find the prop from the SceneLabs video you just watched. Numbered real-life versions of our talking characters, plus the AI video tools that bring them to life.">
 <meta name="theme-color" content="#0b0b0f">
 <meta property="og:title" content="SceneLabs Picks · The Prop Room">
-<meta property="og:description" content="Every product has a story. These are the props that made the cut.">
+<meta property="og:description" content="Find the prop from the video you just watched. Numbered props from The Prop Room.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SceneLabs">
 <meta property="og:url" content="https://getscenelabs.com/picks/">
@@ -171,17 +171,30 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
 .ep span{display:block;font:600 .58rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#d8a84a;margin-bottom:.15rem}
 .ep a{color:#ffd88a;text-decoration:underline;text-underline-offset:2px}
 .ep a:hover{color:#fff}
+
+#finder,.prop,.part,.scene{scroll-margin-top:5.5rem}
+.finder{padding:1.6rem 0 0.4rem}
+.finder .part-head{border-top:1px solid var(--line);padding-top:2rem;margin-bottom:.85rem}
+.finder-groups{display:grid;gap:1.15rem 1.3rem}
+@media (min-width:760px){.finder-groups{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1180px){.finder-groups{grid-template-columns:repeat(3,1fr)}}
+.finder-groups h3{font-size:.95rem;margin:0 0 .45rem;letter-spacing:-.01em}
+.finder-groups ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.28rem}
+.finder-groups a{display:flex;align-items:baseline;gap:.55rem;text-decoration:none;padding:.42rem .55rem;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--bg2) 70%,transparent)}
+.finder-groups a:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--glow) 55%,var(--line))}
+.finder-no{font:700 .74rem var(--mono);letter-spacing:.08em;color:var(--glow);flex:0 0 auto}
+.prop-no{font:700 .74rem var(--mono);letter-spacing:.14em;color:var(--glow);margin:.2rem 0 0}
 </style>
 <script>(function(){var h=location.hash.replace('#','');var t=(h==='light'||h==='dark')?h:(localStorage.getItem('sl-theme')||'');if(t)document.documentElement.dataset.theme=t;})();</script>
 </head>
 <body data-light="amber">
 <div class="rig" aria-hidden="true"><span class="lamp l1"></span><span class="lamp l2"></span></div>
-<a class="skip" href="#shelves">Skip to the props</a>
+<a class="skip" href="#finder">Skip to find a prop</a>
 <p class="disclosure-bar">Affiliate links: we may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.</p>
 <header class="top">
   <a class="brand" href="#top" aria-label="SceneLabs Picks, back to top"><img src="data:image/webp;base64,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" width="36" height="36" alt=""><span>SceneLabs <em>Picks</em></span></a>
   <nav class="jump" aria-label="Sections">
-    <a href="#tools">Director's Kit</a><a href="#shelves">Prop Shelves</a><a href="#brands">Brands on Set</a>
+    <a href="#finder">Find a prop</a><a href="#shelves">Prop Shelves</a><a href="#tools">Director's Kit</a><a href="#brands">Brands on Set</a>
   </nav>
   <button type="button" class="theme" id="theme" aria-label="Switch between light and dark">
     <span class="sun" aria-hidden="true">☀ Day set</span><span class="moon" aria-hidden="true">☾ Night set</span>
@@ -192,10 +205,11 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
     <div class="hero-copy">
     <p class="kicker"><span class="rec" aria-hidden="true"></span> BEHIND THE SCENES · THE PROP ROOM</p>
     <h1>Every product has a story.<br><span>These are the props that made the cut.</span></h1>
-    <p class="lede">SceneLabs makes 3D talking-object shorts and AI ad films. This is our prop room: the AI tools that bring the characters to life, and the real-life versions of the blender, the stubborn jar, the dentist's toothbrush and the rest of the cast. 27 picks, each under its own light.</p>
+    <p class="lede">Watched a SceneLabs short? Find the prop from the video you just watched — each one has a number that matches the card below. This is our prop room: the real-life versions of the blender, the stubborn jar, the dentist's toothbrush and the rest of the cast, plus the AI tools that bring them to life. 27 picks, each under its own light.</p>
     <div class="hero-ctas">
-      <a class="btn primary" href="#tools">The Director's Kit</a>
-      <a class="btn ghost" href="#kitchen">Meet the real cast</a>
+      <a class="btn primary" href="#finder">Find your prop by number</a>
+      <a class="btn ghost" href="#shelves">Meet the real cast</a>
+      <a class="btn ghost" href="#tools">The Director's Kit</a>
       <a class="btn ghost" href="#brands">Book a scene</a>
       <a class="btn whatsapp" href="https://wa.me/971502701314" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> WhatsApp me for a custom AI ad video</a>
     </div>
@@ -227,125 +241,34 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
   </section>
 
 
-  <section class="part" id="kit-part" aria-labelledby="h-kit">
-    <header class="part-head"><p class="part-no">PART 1</p><h2 id="h-kit">The Director's Kit</h2><p>The AI video, voice and editing tools behind our talking-object shorts and AI ads.</p></header>
-    <p class="kit-use"><span class="kit-use-label">Start here</span>
-      <a class="btn ghost" href="https://kjuzv.com/g/8u3trxihmw7b508dfdd7ef655e4ac9/?ulp=https%3A%2F%2Ffilmora.wondershare.com%2F" rel="sponsored nofollow noopener noreferrer" target="_blank">How we edit in Filmora<span class="sr"> (affiliate link, opens in a new tab)</span></a>
-      <a class="btn ghost" href="https://quso.ai?via=6f3eo2" rel="sponsored nofollow noopener noreferrer" target="_blank">Clip a long video with quso.ai<span class="sr"> (affiliate link, opens in a new tab)</span></a>
-      <a class="btn ghost" href="https://kjuzv.com/g/8u3trxihmw7b508dfdd7ef655e4ac9/?ulp=https%3A%2F%2Fvirbo.wondershare.com%2F" rel="sponsored nofollow noopener noreferrer" target="_blank">Make an AI voiceover with Virbo<span class="sr"> (affiliate link, opens in a new tab)</span></a>
-    </p>
-<span class="anchor" id="edit"></span><section class="scene" id="tools" data-light="cyan" aria-labelledby="h-tools">
-  <header class="scene-head">
-    <p class="scene-no">SCENE 01</p>
-    <h3 class="scene-title" id="h-tools">Bringing the Objects to Life</h3>
-    <p class="scene-tag">What brings the objects to life <span aria-hidden="true">•</span> AI video & creator software · worldwide</p>
-    <p class="scene-blurb">The software side of every talking-object short and AI ad: voices, avatars, the edit, the clips and the site that shows it off.</p>
+  <section class="finder" id="finder" aria-labelledby="h-finder">
+  <header class="part-head">
+    <p class="part-no">CALL SHEET</p>
+    <h2 id="h-finder">Find your prop by number</h2>
+    <p>Look for the number on the video end card, or pick the prop from the video you just watched. Each number matches the slate already on that card.</p>
   </header>
-  
-  <p class="swipe" aria-hidden="true">Swipe the shelf →</p>
-  <ol class="shelf" role="list">
-<li class="prop tool">
-  <div class="stage">
-    <span class="beam" aria-hidden="true"></span>
-    <a class="shot" href="https://quso.ai?via=6f3eo2" rel="sponsored nofollow noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
-      <img src="https://quso.ai/og-home.jpg" alt="" loading="lazy" decoding="async">
-    </a>
-    <span class="pedestal" aria-hidden="true"></span>
+  <div class="finder-groups">
+<div class="finder-group">
+  <h3>The Kitchen Set</h3>
+  <ol><li><a href="#prop-02-01"><span class="finder-no">02-01</span> The Talking Blender (real-life double)</a></li><li><a href="#prop-02-02"><span class="finder-no">02-02</span> The Jar Negotiator</a></li><li><a href="#prop-02-03"><span class="finder-no">02-03</span> The Grip Coach</a></li><li><a href="#prop-02-04"><span class="finder-no">02-04</span> The Burnt-Pan Medic</a></li><li><a href="#prop-02-05"><span class="finder-no">02-05</span> The Garlic Whisperer</a></li><li><a href="#prop-02-06"><span class="finder-no">02-06</span> The Avalanche Stopper</a></li><li><a href="#prop-02-07"><span class="finder-no">02-07</span> The Pantry Spinner</a></li><li><a href="#prop-02-08"><span class="finder-no">02-08</span> The Sponge&#x27;s Bodyguard</a></li></ol>
+</div><div class="finder-group">
+  <h3>The Body Shop</h3>
+  <ol><li><a href="#prop-03-01"><span class="finder-no">03-01</span> The Liver&#x27;s Soda Swap</a></li><li><a href="#prop-03-02"><span class="finder-no">03-02</span> The Kidneys&#x27; Water Carrier</a></li><li><a href="#prop-03-03"><span class="finder-no">03-03</span> The Dentist&#x27;s Favourite</a></li><li><a href="#prop-03-04"><span class="finder-no">03-04</span> The Gap Cleaner</a></li><li><a href="#prop-03-05"><span class="finder-no">03-05</span> The 1 AM Brain&#x27;s Lullaby</a></li></ol>
+</div><div class="finder-group">
+  <h3>The Home Rescue Set</h3>
+  <ol><li><a href="#prop-04-01"><span class="finder-no">04-01</span> The Pet-Hair Sweeper</a></li><li><a href="#prop-04-02"><span class="finder-no">04-02</span> The Groomer</a></li><li><a href="#prop-04-03"><span class="finder-no">04-03</span> The Lint-Screen Lifeguard</a></li><li><a href="#prop-04-04"><span class="finder-no">04-04</span> The Glass Guardian</a></li><li><a href="#prop-04-05"><span class="finder-no">04-05</span> The Scarf Wrangler</a></li><li><a href="#prop-04-06"><span class="finder-no">04-06</span> The No-Drip Glow</a></li><li><a href="#prop-04-07"><span class="finder-no">04-07</span> The Cable Catcher</a></li></ol>
+</div><div class="finder-group">
+  <h3>The Crew Shelf</h3>
+  <ol><li><a href="#prop-05-01"><span class="finder-no">05-01</span> The Sound Department</a></li><li><a href="#prop-05-02"><span class="finder-no">05-02</span> The Steadicam Operator</a></li><li><a href="#prop-05-03"><span class="finder-no">05-03</span> The Gaffer</a></li></ol>
+</div><div class="finder-group">
+  <h3>The Director's Kit</h3>
+  <ol><li><a href="#prop-01-01"><span class="finder-no">01-01</span> The Repurposer</a></li><li><a href="#prop-01-02"><span class="finder-no">01-02</span> The Editor-in-Chief</a></li><li><a href="#prop-01-03"><span class="finder-no">01-03</span> The Voice & Face Department</a></li><li><a href="#prop-01-04"><span class="finder-no">01-04</span> The Set Builder</a></li></ol>
+</div>
   </div>
-  <div class="clapper">
-    <div class="sticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <dl class="slate-meta">
-      <div><dt>Scene</dt><dd>01</dd></div>
-      <div><dt>Take</dt><dd>01</dd></div>
-      <div class="role"><dt>Role</dt><dd>The Repurposer</dd></div>
-    </dl>
-    <h3 class="name">quso.ai</h3>
-    <p class="price"><span>Price</span> See current plans</p>
-    <p class="why">Cuts a long video into short vertical clips with captions and schedules them across channels. Our pick for turning one episode into a week of posts.</p>
-    <p class="ep"><span>On set</span> Behind every SceneLabs short</p>
-    
-    <a class="cta" href="https://quso.ai?via=6f3eo2" rel="sponsored nofollow noopener noreferrer" target="_blank">Take this <span aria-hidden="true">→</span><span class="sr"> : quso.ai on quso.ai (affiliate link, opens in a new tab)</span></a>
-    <p class="src">quso.ai · affiliate link</p>
-  </div>
-</li>
-<li class="prop tool">
-  <div class="stage">
-    <span class="beam" aria-hidden="true"></span>
-    <a class="shot" href="https://kjuzv.com/g/8u3trxihmw7b508dfdd7ef655e4ac9/?ulp=https%3A%2F%2Ffilmora.wondershare.com%2F" rel="sponsored nofollow noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
-      <img src="https://images.wondershare.com/filmora/filmora16/filmora.png" alt="" loading="lazy" decoding="async">
-    </a>
-    <span class="pedestal" aria-hidden="true"></span>
-  </div>
-  <div class="clapper">
-    <div class="sticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <dl class="slate-meta">
-      <div><dt>Scene</dt><dd>01</dd></div>
-      <div><dt>Take</dt><dd>02</dd></div>
-      <div class="role"><dt>Role</dt><dd>The Editor-in-Chief</dd></div>
-    </dl>
-    <h3 class="name">Wondershare Filmora</h3>
-    <p class="price"><span>Price</span> See current plans</p>
-    <p class="why">A timeline editor with AI tools for captions, colour and sound: the final-cut stage for a talking-object short.</p>
-    <p class="ep"><span>On set</span> Behind every SceneLabs short</p>
-    
-    <a class="cta" href="https://kjuzv.com/g/8u3trxihmw7b508dfdd7ef655e4ac9/?ulp=https%3A%2F%2Ffilmora.wondershare.com%2F" rel="sponsored nofollow noopener noreferrer" target="_blank">Take this <span aria-hidden="true">→</span><span class="sr"> : Wondershare Filmora on filmora.wondershare.com (affiliate link, opens in a new tab)</span></a>
-    <p class="src">filmora.wondershare.com · affiliate link</p>
-  </div>
-</li>
-<li class="prop tool">
-  <div class="stage">
-    <span class="beam" aria-hidden="true"></span>
-    <a class="shot" href="https://kjuzv.com/g/8u3trxihmw7b508dfdd7ef655e4ac9/?ulp=https%3A%2F%2Fvirbo.wondershare.com%2F" rel="sponsored nofollow noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
-      <img src="https://images.wondershare.com/virbo/homepage/2026-v2/part-avatar-img1.png" alt="" loading="lazy" decoding="async">
-    </a>
-    <span class="pedestal" aria-hidden="true"></span>
-  </div>
-  <div class="clapper">
-    <div class="sticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <dl class="slate-meta">
-      <div><dt>Scene</dt><dd>01</dd></div>
-      <div><dt>Take</dt><dd>03</dd></div>
-      <div class="role"><dt>Role</dt><dd>The Voice & Face Department</dd></div>
-    </dl>
-    <h3 class="name">Wondershare Virbo AI Video</h3>
-    <p class="price"><span>Price</span> See current plans</p>
-    <p class="why">Talking avatars and AI voiceovers in many languages, for product ads and explainers when a scene needs a presenter.</p>
-    <p class="ep"><span>On set</span> Behind our AI video ads</p>
-    
-    <a class="cta" href="https://kjuzv.com/g/8u3trxihmw7b508dfdd7ef655e4ac9/?ulp=https%3A%2F%2Fvirbo.wondershare.com%2F" rel="sponsored nofollow noopener noreferrer" target="_blank">Take this <span aria-hidden="true">→</span><span class="sr"> : Wondershare Virbo AI Video on virbo.wondershare.com (affiliate link, opens in a new tab)</span></a>
-    <p class="src">virbo.wondershare.com · affiliate link</p>
-  </div>
-</li>
-<li class="prop tool">
-  <div class="stage">
-    <span class="beam" aria-hidden="true"></span>
-    <a class="shot" href="https://dhwnh.com/g/y8mv1i43rs7b508dfdd7d86f33dc21/" rel="sponsored nofollow noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
-      <img src="https://elementor.com/wp-content/uploads/2026/01/Featured-image-HP.webp" alt="" loading="lazy" decoding="async">
-    </a>
-    <span class="pedestal" aria-hidden="true"></span>
-  </div>
-  <div class="clapper">
-    <div class="sticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <dl class="slate-meta">
-      <div><dt>Scene</dt><dd>01</dd></div>
-      <div><dt>Take</dt><dd>04</dd></div>
-      <div class="role"><dt>Role</dt><dd>The Set Builder</dd></div>
-    </dl>
-    <h3 class="name">Elementor Website Builder</h3>
-    <p class="price"><span>Price</span> See current plans</p>
-    <p class="why">A drag-and-drop WordPress builder for a portfolio or brand site that shows your films off. No code needed.</p>
-    <p class="ep"><span>On set</span> For your creator site</p>
-    
-    <a class="cta" href="https://dhwnh.com/g/y8mv1i43rs7b508dfdd7d86f33dc21/" rel="sponsored nofollow noopener noreferrer" target="_blank">Take this <span aria-hidden="true">→</span><span class="sr"> : Elementor Website Builder on elementor.com (affiliate link, opens in a new tab)</span></a>
-    <p class="src">elementor.com · affiliate link</p>
-  </div>
-</li>
-  </ol>
 </section>
-  </section>
 
   <section class="part" id="shelves" aria-labelledby="h-shelves">
-    <header class="part-head"><p class="part-no">PART 2</p><h2 id="h-shelves">Prop Shelves</h2><p>The real-life versions of our characters, grouped by the episodes they star in. Real Amazon.com listings with Amazon's own product photos.</p></header>
+    <header class="part-head"><p class="part-no">PART 1</p><h2 id="h-shelves">Prop Shelves</h2><p>Find the prop from the video you just watched. The real-life versions of our characters, grouped by the episodes they star in, each with a number that matches the end card. Real Amazon.com listings with Amazon's own product photos.</p></header>
 <span class="anchor" id="gifts"></span><span class="anchor" id="g0"></span><span class="anchor" id="g1"></span><section class="scene" id="kitchen" data-light="amber" aria-labelledby="h-kitchen">
   <header class="scene-head">
     <p class="scene-no">SCENE 02</p>
@@ -356,7 +279,7 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
   
   <p class="swipe" aria-hidden="true">Swipe the shelf →</p>
   <ol class="shelf" role="list">
-<li class="prop">
+<li class="prop" id="prop-02-01">
   <div class="stage">
     <span class="beam" aria-hidden="true"></span>
     <a class="shot" href="https://www.amazon.com/dp/B0CKTYP1JT?tag=scenelabs-20" rel="sponsored nofollow noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
@@ -371,6 +294,8 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
       <div><dt>Take</dt><dd>01</dd></div>
       <div class="role"><dt>Role</dt><dd>The Talking Blender (real-life double)</dd></div>
     </dl>
+    <p class="prop-no">Prop #02-01</p>
+    
     <h3 class="name">Ninja Professional Blender 2.0, 1200W, Auto-iQ, 72oz Pitcher, BR201AMZ</h3>
     <p class="price"><span>Price</span> Live price on Amazon.com</p>
     <p class="why">A full-size countertop blender: the real-world version of the blender who begged you to stop scrubbing it.</p>
@@ -380,7 +305,7 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
     <p class="src">Amazon.com · affiliate link</p>
   </div>
 </li>
-<li class="prop">
+<li class="prop" id="prop-02-02">
   <div class="stage">
     <span class="beam" aria-hidden="true"></span>
     <a class="shot" href="https://www.amazon.com/dp/B000X6K9J8?tag=scenelabs-20" rel="sponsored nofollow noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
@@ -395,6 +320,8 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
       <div><dt>Take</dt><dd>02</dd></div>
       <div class="role"><dt>Role</dt><dd>The Jar Negotiator</dd></div>
     </dl>
+    <p class="prop-no">Prop #02-02</p>
+    
     <h3 class="name">EZ Off Under Cabinet Jar Opener, One-Handed Twist</h3>
     <p class="price"><span>Price</span> Live price on Amazon.com</p>
     <p class="why">Mounts under a cabinet so any stubborn lid twists off with one hand. Our jar character would have opened in a second.</p>
@@ -404,7 +331,7 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
     <p class="src">Amazon.com · affiliate link</p>
   </div>
 </li>
-<li class="prop">
+<li class="prop" id="prop-02-03">
   <div class="stage">
     <span class="beam" aria-hidden="true"></span>
     <a class="shot" href="https://www.amazon.com/dp/B07L59RQ6G?tag=scenelabs-20" rel="sponsored nofollow noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
@@ -419,6 +346,8 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
       <div><dt>Take</dt><dd>03</dd></div>
       <div class="role"><dt>Role</dt><dd>The Grip Coach</dd></div>
     </dl>
+    <p class="prop-no">Prop #02-03</p>
+    
     <h3 class="name">JAR HEADS Rubber Jar Opener Gripper Pads, 5 Pack</h3>
     <p class="price"><span>Price</span> Live price on Amazon.com</p>
     <p class="why">The rubber-band trick from the episode, as a reusable grip pad.</p>
@@ -428,7 +357,7 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
     <p class="src">Amazon.com · affiliate link</p>
   </div>
 </li>
-<li class="prop">
+<li class="prop" id="prop-02-04">
   <div class="stage">
     <span class="beam" aria-hidden="true"></span>
     <a class="shot" href="https://www.amazon.com/dp/B000V6YLNA?tag=scenelabs-20" rel="sponsored nofollow noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
@@ -443,6 +372,8 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
       <div><dt>Take</dt><dd>04</dd></div>
       <div class="role"><dt>Role</dt><dd>The Burnt-Pan Medic</dd></div>
     </dl>
+    <p class="prop-no">Prop #02-04</p>
+    
     <h3 class="name">Bar Keepers Friend Superior Cookware Cleanser & Polish, 12 oz</h3>
     <p class="price"><span>Price</span> Live price on Amazon.com</p>
     <p class="why">A classic cookware cleanser for scorch marks, so the pan from the episode gets a second life.</p>
@@ -452,7 +383,7 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
     <p class="src">Amazon.com · affiliate link</p>
   </div>
 </li>
-<li class="prop">
+<li class="prop" id="prop-02-05">
   <div class="stage">
     <span class="beam" aria-hidden="true"></span>
     <a class="shot" href="https://www.amazon.com/dp/B00HEZ888K?tag=scenelabs-20" rel="sponsored nofollow noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
@@ -467,6 +398,8 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
       <div><dt>Take</dt><dd>05</dd></div>
       <div class="role"><dt>Role</dt><dd>The Garlic Whisperer</dd></div>
     </dl>
+    <p class="prop-no">Prop #02-05</p>
+    
     <h3 class="name">OXO Good Grips Garlic Press</h3>
     <p class="price"><span>Price</span> Live price on Amazon.com</p>
     <p class="why">Press the garlic, let it rest about 10 minutes, then cook: the tip the garlic character was begging for.</p>
@@ -476,7 +409,7 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
     <p class="src">Amazon.com · affiliate link</p>
   </div>
 </li>
-<li class="prop">
+<li class="prop" id="prop-02-06">
   <div class="stage">
     <span class="beam" aria-hidden="true"></span>
     <a class="shot" href="https://www.amazon.com/dp/B06ZYJ3RW9?tag=scenelabs-20" rel="sponsored nofollow noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
@@ -491,6 +424,8 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
       <div><dt>Take</dt><dd>06</dd></div>
       <div class="role"><dt>Role</dt><dd>The Avalanche Stopper</dd></div>
     </dl>
+    <p class="prop-no">Prop #02-06</p>
+    
     <h3 class="name">Simple Houseware 6-Pack Magazine File Holder, Black</h3>
     <p class="price"><span>Price</span> Live price on Amazon.com</p>
     <p class="why">Stands baking trays and pot lids upright: the fix from the cabinet-avalanche episode.</p>
@@ -500,7 +435,7 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
     <p class="src">Amazon.com · affiliate link</p>
   </div>
 </li>
-<li class="prop">
+<li class="prop" id="prop-02-07">
   <div class="stage">
     <span class="beam" aria-hidden="true"></span>
     <a class="shot" href="https://www.amazon.com/dp/B0036OQWTU?tag=scenelabs-20" rel="sponsored nofollow noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
@@ -515,6 +450,8 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
       <div><dt>Take</dt><dd>07</dd></div>
       <div class="role"><dt>Role</dt><dd>The Pantry Spinner</dd></div>
     </dl>
+    <p class="prop-no">Prop #02-07</p>
+    
     <h3 class="name">Copco Nonskid Lazy Susan Turntable Organizer, 12-Inch</h3>
     <p class="price"><span>Price</span> Live price on Amazon.com</p>
     <p class="why">Spin it and the jars at the back of the fridge or pantry come to you.</p>
@@ -524,7 +461,7 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
     <p class="src">Amazon.com · affiliate link</p>
   </div>
 </li>
-<li class="prop">
+<li class="prop" id="prop-02-08">
   <div class="stage">
     <span class="beam" aria-hidden="true"></span>
     <a class="shot" href="https://www.amazon.com/dp/B0C3QZ7SNF?tag=scenelabs-20" rel="sponsored nofollow noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
@@ -539,6 +476,8 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
       <div><dt>Take</dt><dd>08</dd></div>
       <div class="role"><dt>Role</dt><dd>The Sponge&#x27;s Bodyguard</dd></div>
     </dl>
+    <p class="prop-no">Prop #02-08</p>
+    
     <h3 class="name">Cisily Sponge Holder for Kitchen Sink with Brush Holder</h3>
     <p class="price"><span>Price</span> Live price on Amazon.com</p>
     <p class="why">Keeps the sponge up and drying, so it doesn&#x27;t become the sponge from our episode.</p>
@@ -560,7 +499,7 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
   
   <p class="swipe" aria-hidden="true">Swipe the shelf →</p>
   <ol class="shelf" role="list">
-<li class="prop">
+<li class="prop" id="prop-03-01">
   <div class="stage">
     <span class="beam" aria-hidden="true"></span>
     <a class="shot" href="https://www.amazon.com/dp/B097TD87ZY?tag=scenelabs-20" rel="sponsored nofollow noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
@@ -575,6 +514,8 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
       <div><dt>Take</dt><dd>01</dd></div>
       <div class="role"><dt>Role</dt><dd>The Liver&#x27;s Soda Swap</dd></div>
     </dl>
+    <p class="prop-no">Prop #03-01</p>
+    
     <h3 class="name">SodaStream Terra Sparkling Water Maker, Value Bundle</h3>
     <p class="price"><span>Price</span> Live price on Amazon.com</p>
     <p class="why">Makes fizzy water at home: the bubbles without the daily can of soda the liver was complaining about.</p>
@@ -584,7 +525,7 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
     <p class="src">Amazon.com · affiliate link</p>
   </div>
 </li>
-<li class="prop">
+<li class="prop" id="prop-03-02">
   <div class="stage">
     <span class="beam" aria-hidden="true"></span>
     <a class="shot" href="https://www.amazon.com/dp/B0BZYCJK89?tag=scenelabs-20" rel="sponsored nofollow noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
@@ -599,6 +540,8 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
       <div><dt>Take</dt><dd>02</dd></div>
       <div class="role"><dt>Role</dt><dd>The Kidneys&#x27; Water Carrier</dd></div>
     </dl>
+    <p class="prop-no">Prop #03-02</p>
+    
     <h3 class="name">Owala FreeSip Insulated Stainless Steel Water Bottle, 24 oz</h3>
     <p class="price"><span>Price</span> Live price on Amazon.com</p>
     <p class="why">A bottle you&#x27;ll actually carry all day, for the kidneys who asked for more water and less salt.</p>
@@ -608,7 +551,7 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
     <p class="src">Amazon.com · affiliate link</p>
   </div>
 </li>
-<li class="prop">
+<li class="prop" id="prop-03-03">
   <div class="stage">
     <span class="beam" aria-hidden="true"></span>
     <a class="shot" href="https://www.amazon.com/dp/B003UKM9CO?tag=scenelabs-20" rel="sponsored nofollow noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
@@ -623,6 +566,8 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
       <div><dt>Take</dt><dd>03</dd></div>
       <div class="role"><dt>Role</dt><dd>The Dentist&#x27;s Favourite</dd></div>
     </dl>
+    <p class="prop-no">Prop #03-03</p>
+    
     <h3 class="name">Oral-B Pro 1000 Rechargeable Electric Toothbrush, White</h3>
     <p class="price"><span>Price</span> Live price on Amazon.com</p>
     <p class="why">The habit every dentist character on our channel keeps repeating: brush properly, twice a day.</p>
@@ -632,7 +577,7 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
     <p class="src">Amazon.com · affiliate link</p>
   </div>
 </li>
-<li class="prop">
+<li class="prop" id="prop-03-04">
   <div class="stage">
     <span class="beam" aria-hidden="true"></span>
     <a class="shot" href="https://www.amazon.com/dp/B07HBGXJBM?tag=scenelabs-20" rel="sponsored nofollow noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
@@ -647,6 +592,8 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
       <div><dt>Take</dt><dd>04</dd></div>
       <div class="role"><dt>Role</dt><dd>The Gap Cleaner</dd></div>
     </dl>
+    <p class="prop-no">Prop #03-04</p>
+    
     <h3 class="name">Waterpik Aquarius Countertop Water Flosser, 10 Settings, 7 Tips</h3>
     <p class="price"><span>Price</span> Live price on Amazon.com</p>
     <p class="why">Cleans between teeth with a jet of water, for the spots a toothbrush misses.</p>
@@ -656,7 +603,7 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
     <p class="src">Amazon.com · affiliate link</p>
   </div>
 </li>
-<li class="prop">
+<li class="prop" id="prop-03-05">
   <div class="stage">
     <span class="beam" aria-hidden="true"></span>
     <a class="shot" href="https://www.amazon.com/dp/B00HD0ELFK?tag=scenelabs-20" rel="sponsored nofollow noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
@@ -671,6 +618,8 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
       <div><dt>Take</dt><dd>05</dd></div>
       <div class="role"><dt>Role</dt><dd>The 1 AM Brain&#x27;s Lullaby</dd></div>
     </dl>
+    <p class="prop-no">Prop #03-05</p>
+    
     <h3 class="name">Yogasleep Dohm Classic White Noise Sound Machine</h3>
     <p class="price"><span>Price</span> Live price on Amazon.com</p>
     <p class="why">A real fan inside makes steady, soft sound to help a busy brain wind down at night.</p>
@@ -692,7 +641,7 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
   
   <p class="swipe" aria-hidden="true">Swipe the shelf →</p>
   <ol class="shelf" role="list">
-<li class="prop">
+<li class="prop" id="prop-04-01">
   <div class="stage">
     <span class="beam" aria-hidden="true"></span>
     <a class="shot" href="https://www.amazon.com/dp/B00BAGTNAQ?tag=scenelabs-20" rel="sponsored nofollow noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
@@ -707,6 +656,8 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
       <div><dt>Take</dt><dd>01</dd></div>
       <div class="role"><dt>Role</dt><dd>The Pet-Hair Sweeper</dd></div>
     </dl>
+    <p class="prop-no">Prop #04-01</p>
+    
     <h3 class="name">ChomChom Roller Pet Hair Remover, Reusable</h3>
     <p class="price"><span>Price</span> Live price on Amazon.com</p>
     <p class="why">Rolls dog and cat hair off the couch in seconds, no sticky sheets. Guests in two minutes? Handled.</p>
@@ -716,7 +667,7 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
     <p class="src">Amazon.com · affiliate link</p>
   </div>
 </li>
-<li class="prop">
+<li class="prop" id="prop-04-02">
   <div class="stage">
     <span class="beam" aria-hidden="true"></span>
     <a class="shot" href="https://www.amazon.com/dp/B07MZDTG76?tag=scenelabs-20" rel="sponsored nofollow noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
@@ -731,6 +682,8 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
       <div><dt>Take</dt><dd>02</dd></div>
       <div class="role"><dt>Role</dt><dd>The Groomer</dd></div>
     </dl>
+    <p class="prop-no">Prop #04-02</p>
+    
     <h3 class="name">FURminator Undercoat deShedding Tool for Large Dogs, Long Hair</h3>
     <p class="price"><span>Price</span> Live price on Amazon.com</p>
     <p class="why">Brushes out loose undercoat before it lands on the couch: the grooming step that stops the problem at the source.</p>
@@ -740,7 +693,7 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
     <p class="src">Amazon.com · affiliate link</p>
   </div>
 </li>
-<li class="prop">
+<li class="prop" id="prop-04-03">
   <div class="stage">
     <span class="beam" aria-hidden="true"></span>
     <a class="shot" href="https://www.amazon.com/dp/B07TWFJQWH?tag=scenelabs-20" rel="sponsored nofollow noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
@@ -755,6 +708,8 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
       <div><dt>Take</dt><dd>03</dd></div>
       <div class="role"><dt>Role</dt><dd>The Lint-Screen Lifeguard</dd></div>
     </dl>
+    <p class="prop-no">Prop #04-03</p>
+    
     <h3 class="name">Holikme 35FT Dryer Vent Cleaner Kit, Lint Remover Brush & Vacuum Tools</h3>
     <p class="price"><span>Price</span> Live price on Amazon.com</p>
     <p class="why">Brushes and a vacuum hose to clear the lint that builds up in the dryer trap and vent.</p>
@@ -764,7 +719,7 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
     <p class="src">Amazon.com · affiliate link</p>
   </div>
 </li>
-<li class="prop">
+<li class="prop" id="prop-04-04">
   <div class="stage">
     <span class="beam" aria-hidden="true"></span>
     <a class="shot" href="https://www.amazon.com/dp/B086WMSGS2?tag=scenelabs-20" rel="sponsored nofollow noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
@@ -779,6 +734,8 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
       <div><dt>Take</dt><dd>04</dd></div>
       <div class="role"><dt>Role</dt><dd>The Glass Guardian</dd></div>
     </dl>
+    <p class="prop-no">Prop #04-04</p>
+    
     <h3 class="name">MR.SIGA Silicone Squeegee for Shower Doors, 10 inch</h3>
     <p class="price"><span>Price</span> Live price on Amazon.com</p>
     <p class="why">One wipe after each shower and the glass stays clear.</p>
@@ -788,7 +745,7 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
     <p class="src">Amazon.com · affiliate link</p>
   </div>
 </li>
-<li class="prop">
+<li class="prop" id="prop-04-05">
   <div class="stage">
     <span class="beam" aria-hidden="true"></span>
     <a class="shot" href="https://www.amazon.com/dp/B08LFW23Q5?tag=scenelabs-20" rel="sponsored nofollow noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
@@ -803,6 +760,8 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
       <div><dt>Take</dt><dd>05</dd></div>
       <div class="role"><dt>Role</dt><dd>The Scarf Wrangler</dd></div>
     </dl>
+    <p class="prop-no">Prop #04-05</p>
+    
     <h3 class="name">24 Pack Black Plastic Shower Curtain Rings</h3>
     <p class="price"><span>Price</span> Live price on Amazon.com</p>
     <p class="why">Clip them onto a hanger and loop one scarf through each ring. No more scarf avalanche.</p>
@@ -812,7 +771,7 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
     <p class="src">Amazon.com · affiliate link</p>
   </div>
 </li>
-<li class="prop">
+<li class="prop" id="prop-04-06">
   <div class="stage">
     <span class="beam" aria-hidden="true"></span>
     <a class="shot" href="https://www.amazon.com/dp/B0CTJGJL2T?tag=scenelabs-20" rel="sponsored nofollow noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
@@ -827,6 +786,8 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
       <div><dt>Take</dt><dd>06</dd></div>
       <div class="role"><dt>Role</dt><dd>The No-Drip Glow</dd></div>
     </dl>
+    <p class="prop-no">Prop #04-06</p>
+    
     <h3 class="name">GODONLIF Candle Warmer Lamp with Timer</h3>
     <p class="price"><span>Price</span> Live price on Amazon.com</p>
     <p class="why">Melts the candle from above with no open flame, so there&#x27;s no wax dripping onto the tablecloth.</p>
@@ -836,7 +797,7 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
     <p class="src">Amazon.com · affiliate link</p>
   </div>
 </li>
-<li class="prop">
+<li class="prop" id="prop-04-07">
   <div class="stage">
     <span class="beam" aria-hidden="true"></span>
     <a class="shot" href="https://www.amazon.com/dp/B07RQCXCR2?tag=scenelabs-20" rel="sponsored nofollow noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
@@ -851,6 +812,8 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
       <div><dt>Take</dt><dd>07</dd></div>
       <div class="role"><dt>Role</dt><dd>The Cable Catcher</dd></div>
     </dl>
+    <p class="prop-no">Prop #04-07</p>
+    
     <h3 class="name">SOULWIT Cable Management Clips, 50 Pcs, Black</h3>
     <p class="price"><span>Price</span> Live price on Amazon.com</p>
     <p class="why">Stick-on clips that hold charging cables at the edge of the desk so they stop sliding down behind it.</p>
@@ -872,7 +835,7 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
   
   <p class="swipe" aria-hidden="true">Swipe the shelf →</p>
   <ol class="shelf" role="list">
-<li class="prop">
+<li class="prop" id="prop-05-01">
   <div class="stage">
     <span class="beam" aria-hidden="true"></span>
     <a class="shot" href="https://www.amazon.com/dp/B0DDLCLFFX?tag=scenelabs-20" rel="sponsored nofollow noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
@@ -887,6 +850,8 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
       <div><dt>Take</dt><dd>01</dd></div>
       <div class="role"><dt>Role</dt><dd>The Sound Department</dd></div>
     </dl>
+    <p class="prop-no">Prop #05-01</p>
+    
     <h3 class="name">DJI Mic Mini (1 TX + 1 RX) Wireless Microphone</h3>
     <p class="price"><span>Price</span> Live price on Amazon.com</p>
     <p class="why">Clean voiceovers for narrators and product demos, clipped on in seconds.</p>
@@ -896,7 +861,7 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
     <p class="src">Amazon.com · affiliate link</p>
   </div>
 </li>
-<li class="prop">
+<li class="prop" id="prop-05-02">
   <div class="stage">
     <span class="beam" aria-hidden="true"></span>
     <a class="shot" href="https://www.amazon.com/dp/B0FZX6RRLW?tag=scenelabs-20" rel="sponsored nofollow noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
@@ -911,6 +876,8 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
       <div><dt>Take</dt><dd>02</dd></div>
       <div class="role"><dt>Role</dt><dd>The Steadicam Operator</dd></div>
     </dl>
+    <p class="prop-no">Prop #05-02</p>
+    
     <h3 class="name">DJI Osmo Mobile 8 Phone Gimbal Stabilizer</h3>
     <p class="price"><span>Price</span> Live price on Amazon.com</p>
     <p class="why">Smooth tracking shots of real products, ready to match with our 3D characters.</p>
@@ -920,7 +887,7 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
     <p class="src">Amazon.com · affiliate link</p>
   </div>
 </li>
-<li class="prop">
+<li class="prop" id="prop-05-03">
   <div class="stage">
     <span class="beam" aria-hidden="true"></span>
     <a class="shot" href="https://www.amazon.com/dp/B06XW3B81V?tag=scenelabs-20" rel="sponsored nofollow noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
@@ -935,6 +902,8 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
       <div><dt>Take</dt><dd>03</dd></div>
       <div class="role"><dt>Role</dt><dd>The Gaffer</dd></div>
     </dl>
+    <p class="prop-no">Prop #05-03</p>
+    
     <h3 class="name">NEEWER 2 Pack Bi-Color 660 LED Video Light and Stand Kit</h3>
     <p class="price"><span>Price</span> Live price on Amazon.com</p>
     <p class="why">Two dimmable panels with stands: soft, even light so a real product looks like it belongs in a 3D scene.</p>
@@ -942,6 +911,131 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
     
     <a class="cta" href="https://www.amazon.com/dp/B06XW3B81V?tag=scenelabs-20" rel="sponsored nofollow noopener noreferrer" target="_blank">Take this <span aria-hidden="true">→</span><span class="sr"> : NEEWER 2 Pack Bi-Color 660 LED Video Light and Stand Kit on Amazon.com (affiliate link, opens in a new tab)</span></a>
     <p class="src">Amazon.com · affiliate link</p>
+  </div>
+</li>
+  </ol>
+</section>
+  </section>
+
+  <section class="part" id="kit-part" aria-labelledby="h-kit">
+    <header class="part-head"><p class="part-no">PART 2</p><h2 id="h-kit">The Director's Kit</h2><p>The AI video, voice and editing tools behind our talking-object shorts and AI ads.</p></header>
+    <p class="kit-use"><span class="kit-use-label">In this kit</span>
+      <a class="btn ghost" href="https://kjuzv.com/g/8u3trxihmw7b508dfdd7ef655e4ac9/?ulp=https%3A%2F%2Ffilmora.wondershare.com%2F" rel="sponsored nofollow noopener noreferrer" target="_blank">How we edit in Filmora<span class="sr"> (affiliate link, opens in a new tab)</span></a>
+      <a class="btn ghost" href="https://quso.ai?via=6f3eo2" rel="sponsored nofollow noopener noreferrer" target="_blank">Clip a long video with quso.ai<span class="sr"> (affiliate link, opens in a new tab)</span></a>
+      <a class="btn ghost" href="https://kjuzv.com/g/8u3trxihmw7b508dfdd7ef655e4ac9/?ulp=https%3A%2F%2Fvirbo.wondershare.com%2F" rel="sponsored nofollow noopener noreferrer" target="_blank">Make an AI voiceover with Virbo<span class="sr"> (affiliate link, opens in a new tab)</span></a>
+    </p>
+<span class="anchor" id="edit"></span><section class="scene" id="tools" data-light="cyan" aria-labelledby="h-tools">
+  <header class="scene-head">
+    <p class="scene-no">SCENE 01</p>
+    <h3 class="scene-title" id="h-tools">Bringing the Objects to Life</h3>
+    <p class="scene-tag">What brings the objects to life <span aria-hidden="true">•</span> AI video & creator software · worldwide</p>
+    <p class="scene-blurb">The software side of every talking-object short and AI ad: voices, avatars, the edit, the clips and the site that shows it off.</p>
+  </header>
+  
+  <p class="swipe" aria-hidden="true">Swipe the shelf →</p>
+  <ol class="shelf" role="list">
+<li class="prop tool" id="prop-01-01">
+  <div class="stage">
+    <span class="beam" aria-hidden="true"></span>
+    <a class="shot" href="https://quso.ai?via=6f3eo2" rel="sponsored nofollow noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
+      <img src="https://quso.ai/og-home.jpg" alt="" loading="lazy" decoding="async">
+    </a>
+    <span class="pedestal" aria-hidden="true"></span>
+  </div>
+  <div class="clapper">
+    <div class="sticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <dl class="slate-meta">
+      <div><dt>Scene</dt><dd>01</dd></div>
+      <div><dt>Take</dt><dd>01</dd></div>
+      <div class="role"><dt>Role</dt><dd>The Repurposer</dd></div>
+    </dl>
+    <p class="prop-no">Prop #01-01</p>
+    
+    <h3 class="name">quso.ai</h3>
+    <p class="price"><span>Price</span> See current plans</p>
+    <p class="why">Cuts a long video into short vertical clips with captions and schedules them across channels. Our pick for turning one episode into a week of posts.</p>
+    <p class="ep"><span>On set</span> Behind every SceneLabs short</p>
+    
+    <a class="cta" href="https://quso.ai?via=6f3eo2" rel="sponsored nofollow noopener noreferrer" target="_blank">Take this <span aria-hidden="true">→</span><span class="sr"> : quso.ai on quso.ai (affiliate link, opens in a new tab)</span></a>
+    <p class="src">quso.ai · affiliate link</p>
+  </div>
+</li>
+<li class="prop tool" id="prop-01-02">
+  <div class="stage">
+    <span class="beam" aria-hidden="true"></span>
+    <a class="shot" href="https://kjuzv.com/g/8u3trxihmw7b508dfdd7ef655e4ac9/?ulp=https%3A%2F%2Ffilmora.wondershare.com%2F" rel="sponsored nofollow noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
+      <img src="https://images.wondershare.com/filmora/filmora16/filmora.png" alt="" loading="lazy" decoding="async">
+    </a>
+    <span class="pedestal" aria-hidden="true"></span>
+  </div>
+  <div class="clapper">
+    <div class="sticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <dl class="slate-meta">
+      <div><dt>Scene</dt><dd>01</dd></div>
+      <div><dt>Take</dt><dd>02</dd></div>
+      <div class="role"><dt>Role</dt><dd>The Editor-in-Chief</dd></div>
+    </dl>
+    <p class="prop-no">Prop #01-02</p>
+    
+    <h3 class="name">Wondershare Filmora</h3>
+    <p class="price"><span>Price</span> See current plans</p>
+    <p class="why">A timeline editor with AI tools for captions, colour and sound: the final-cut stage for a talking-object short.</p>
+    <p class="ep"><span>On set</span> Behind every SceneLabs short</p>
+    
+    <a class="cta" href="https://kjuzv.com/g/8u3trxihmw7b508dfdd7ef655e4ac9/?ulp=https%3A%2F%2Ffilmora.wondershare.com%2F" rel="sponsored nofollow noopener noreferrer" target="_blank">Take this <span aria-hidden="true">→</span><span class="sr"> : Wondershare Filmora on filmora.wondershare.com (affiliate link, opens in a new tab)</span></a>
+    <p class="src">filmora.wondershare.com · affiliate link</p>
+  </div>
+</li>
+<li class="prop tool" id="prop-01-03">
+  <div class="stage">
+    <span class="beam" aria-hidden="true"></span>
+    <a class="shot" href="https://kjuzv.com/g/8u3trxihmw7b508dfdd7ef655e4ac9/?ulp=https%3A%2F%2Fvirbo.wondershare.com%2F" rel="sponsored nofollow noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
+      <img src="https://images.wondershare.com/virbo/homepage/2026-v2/part-avatar-img1.png" alt="" loading="lazy" decoding="async">
+    </a>
+    <span class="pedestal" aria-hidden="true"></span>
+  </div>
+  <div class="clapper">
+    <div class="sticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <dl class="slate-meta">
+      <div><dt>Scene</dt><dd>01</dd></div>
+      <div><dt>Take</dt><dd>03</dd></div>
+      <div class="role"><dt>Role</dt><dd>The Voice & Face Department</dd></div>
+    </dl>
+    <p class="prop-no">Prop #01-03</p>
+    
+    <h3 class="name">Wondershare Virbo AI Video</h3>
+    <p class="price"><span>Price</span> See current plans</p>
+    <p class="why">Talking avatars and AI voiceovers in many languages, for product ads and explainers when a scene needs a presenter.</p>
+    <p class="ep"><span>On set</span> Behind our AI video ads</p>
+    
+    <a class="cta" href="https://kjuzv.com/g/8u3trxihmw7b508dfdd7ef655e4ac9/?ulp=https%3A%2F%2Fvirbo.wondershare.com%2F" rel="sponsored nofollow noopener noreferrer" target="_blank">Take this <span aria-hidden="true">→</span><span class="sr"> : Wondershare Virbo AI Video on virbo.wondershare.com (affiliate link, opens in a new tab)</span></a>
+    <p class="src">virbo.wondershare.com · affiliate link</p>
+  </div>
+</li>
+<li class="prop tool" id="prop-01-04">
+  <div class="stage">
+    <span class="beam" aria-hidden="true"></span>
+    <a class="shot" href="https://dhwnh.com/g/y8mv1i43rs7b508dfdd7d86f33dc21/" rel="sponsored nofollow noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
+      <img src="https://elementor.com/wp-content/uploads/2026/01/Featured-image-HP.webp" alt="" loading="lazy" decoding="async">
+    </a>
+    <span class="pedestal" aria-hidden="true"></span>
+  </div>
+  <div class="clapper">
+    <div class="sticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <dl class="slate-meta">
+      <div><dt>Scene</dt><dd>01</dd></div>
+      <div><dt>Take</dt><dd>04</dd></div>
+      <div class="role"><dt>Role</dt><dd>The Set Builder</dd></div>
+    </dl>
+    <p class="prop-no">Prop #01-04</p>
+    
+    <h3 class="name">Elementor Website Builder</h3>
+    <p class="price"><span>Price</span> See current plans</p>
+    <p class="why">A drag-and-drop WordPress builder for a portfolio or brand site that shows your films off. No code needed.</p>
+    <p class="ep"><span>On set</span> For your creator site</p>
+    
+    <a class="cta" href="https://dhwnh.com/g/y8mv1i43rs7b508dfdd7d86f33dc21/" rel="sponsored nofollow noopener noreferrer" target="_blank">Take this <span aria-hidden="true">→</span><span class="sr"> : Elementor Website Builder on elementor.com (affiliate link, opens in a new tab)</span></a>
+    <p class="src">elementor.com · affiliate link</p>
   </div>
 </li>
   </ol>
@@ -978,11 +1072,11 @@ footer.legal{padding-bottom:calc(3.5rem + 72px + env(safe-area-inset-bottom,0px)
     <a class="btn whatsapp" href="https://wa.me/971502701314" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> WhatsApp me for a custom AI ad video</a>
   </div>
   <h2>Disclosure</h2>
-  <p>Every product and tool link on this page is an affiliate link. If you buy or subscribe through one, SceneLabs may earn a commission at no extra cost to you. That never changes the price you pay, and it doesn't decide what we list: every pick is tied to our episodes or the way we make them.</p>
+  <p>Every product and tool link on this page is an affiliate link. If you buy or subscribe through one, SceneLabs may earn a commission at no extra cost to you. That never changes the price you pay, and it doesn't decide what we list: every pick is tied to our episodes or the way we make them. These are the real-world versions of those characters, or the tools used to make the episodes. A listing is not an independent product test or review.</p>
   <p><strong>As an Amazon Associate I earn from qualifying purchases.</strong> This applies to every Amazon.com link on this page.</p>
   <p>Health and body picks are everyday wellness products, not medical advice. Talk to a doctor or dentist about your own health.</p>
   <p>Product images load directly from the retailers' and brands' own servers. Prices and availability change, so check the live price on the store page before you buy. Certain content on this page comes from Amazon. It is provided "as is" and may change or be removed at any time.</p>
-  <p class="small">Links checked 30 Nov 2026. © 2026 SceneLabs.</p>
+  <p class="small">Links checked 4 Dec 2026. © 2026 SceneLabs.</p>
 </footer>
 <a class="wa-float" href="https://wa.me/971502701314" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp me for a custom AI ad video"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span class="wa-float-label">WhatsApp me for a custom AI ad video</span></a>
 <script>(function(){
