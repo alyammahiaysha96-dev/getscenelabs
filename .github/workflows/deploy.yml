@@ -37,6 +37,9 @@ jobs:
           cp -r src/static/tv/. site/tv/
           cp -r src/static/studio site/studio
           cp -r picks/. site/picks/
+          mkdir -p site/privacy site/terms
+          cp privacy/index.html site/privacy/index.html
+          cp terms/index.html site/terms/index.html
           find site -name '*.b64.partaa' -print0 | while IFS= read -r -d '' f; do
             base="${f%.b64.partaa}"
             cat "${base}.b64.part"* > "${base}.b64"
