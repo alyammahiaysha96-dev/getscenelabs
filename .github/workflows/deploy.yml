@@ -40,6 +40,11 @@ jobs:
           mkdir -p site/privacy site/terms
           cp privacy/index.html site/privacy/index.html
           cp terms/index.html site/terms/index.html
+          for d in about contact disclaimer; do
+            mkdir -p "site/$d"
+            cp "$d/index.html" "site/$d/index.html"
+          done
+          cp robots.txt sitemap.xml site/
           find site -name '*.b64.partaa' -print0 | while IFS= read -r -d '' f; do
             base="${f%.b64.partaa}"
             cat "${base}.b64.part"* > "${base}.b64"
