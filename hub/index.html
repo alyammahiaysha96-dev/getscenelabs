@@ -160,6 +160,28 @@ footer a:hover{color:var(--blush)}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .door,.picks{opacity:1;transform:none}
 }
+
+/* editorial guides + site navigation (added for AdSense readiness) */
+.sitenav{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;align-items:center;font-size:.86rem}
+.sitenav a{color:var(--muted);text-decoration:none;padding:.2rem 0}
+.sitenav a:hover,.sitenav a:focus-visible{color:var(--blush)}
+header.top{flex-wrap:wrap}
+.guides{max-width:1180px;width:100%;margin:1.5rem auto 2.5rem;padding-top:2.4rem;border-top:1px solid rgba(244,233,225,.1)}
+.guides h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4vw,2.8rem);margin:0 0 .8rem;line-height:1.15}
+.guides h3{font-family:var(--serif);font-weight:400;font-size:1.6rem;margin:.2rem 0 .6rem}
+.guides p{color:var(--muted);line-height:1.75;margin:0 0 1rem;max-width:62ch}
+.guides .intro{font-size:1.05rem}
+.guides__grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-top:1.4rem}
+.guide{border:1px solid rgba(244,233,225,.12);border-radius:22px;padding:1.6rem 1.5rem;background:rgba(255,255,255,.03)}
+.guide ul{list-style:none;padding:0;margin:.4rem 0 1.1rem}
+.guide li{border-top:1px solid rgba(244,233,225,.08)}
+.guide li a{display:block;padding:.6rem 0;color:var(--ink);text-decoration:none}
+.guide li a:hover,.guide li a:focus-visible{color:var(--blush)}
+.guide .more{display:inline-flex;gap:.4rem;font-weight:700;color:var(--blush);text-decoration:none}
+.guides .note{margin-top:1.8rem}
+.guides a.inline{color:var(--beige)}
+footer .footnav{display:flex;flex-wrap:wrap;gap:.3rem 1rem}
+@media (max-width:760px){.guides__grid{grid-template-columns:1fr}.sitenav{font-size:.8rem;gap:.25rem .8rem}}
 </style>
 </head>
 <body>
@@ -172,6 +194,12 @@ footer a:hover{color:var(--blush)}
       <span class="brand__dot" aria-hidden="true"></span>
       Scene<em>Labs</em>
     </a>
+    <nav class="sitenav" aria-label="Site">
+      <a href="/about/">About</a>
+      <a href="https://tips.getscenelabs.com/">Home &amp; Kitchen Tips</a>
+      <a href="https://ai.getscenelabs.com/">AI Video &amp; Creator Tools</a>
+      <a href="/contact/">Contact</a>
+    </nav>
     <div class="top__end">
       <div class="onair"><span class="onair__led" aria-hidden="true"></span><span data-i18n="onair">Now screening</span></div>
       <div class="lang" role="group" aria-label="Language / اللغة">
@@ -207,9 +235,52 @@ footer a:hover{color:var(--blush)}
       </a>
     </p>
   </main>
+  <section class="guides" aria-labelledby="guides-title">
+    <p class="eyebrow">SceneLabs guides</p>
+    <h2 id="guides-title">Practical guides from SceneLabs</h2>
+    <p class="intro">SceneLabs makes short, original videos with AI tools, including AI video ads and 3D story videos in which everyday objects become characters. Alongside that creative work, we publish two free written guides. They turn what we learn while planning, making and checking our videos, and while testing everyday household routines, into clear step-by-step articles that anyone can read without signing up.</p>
+    <p>Each guide is written for a specific question and organised so you can find the answer quickly. Articles explain the steps, the reasons behind them and the mistakes to avoid, and they are updated when something changes. If you spot an error or have a topic you would like us to cover, write to <a class="inline" href="mailto:hello@getscenelabs.com">hello@getscenelabs.com</a>.</p>
+    <div class="guides__grid">
+      <article class="guide">
+        <p class="door__kicker">Home &amp; kitchen</p>
+        <h3>SceneLabs Home &amp; Kitchen Tips</h3>
+        <p>Practical guides to home cleaning, kitchen cleaning and everyday life hacks. Each article explains the method step by step, how long it takes, what to avoid and the safety notes that matter, such as unplugging appliances, letting hot parts cool and never mixing cleaning products.</p>
+        <ul>
+          <li><a href="https://tips.getscenelabs.com/articles/how-to-clean-an-air-fryer/">How to Clean an Air Fryer After Every Use</a></li>
+          <li><a href="https://tips.getscenelabs.com/articles/organise-a-fridge-so-food-lasts-longer/">How to Organise Fridge Space So Food Lasts</a></li>
+          <li><a href="https://tips.getscenelabs.com/articles/keep-herbs-fresh/">How to Keep Herbs Fresh Longer</a></li>
+          <li><a href="https://tips.getscenelabs.com/articles/how-to-store-bread/">How to Store Bread So It Stays Fresh</a></li>
+        </ul>
+        <a class="more" href="https://tips.getscenelabs.com/">Visit SceneLabs Home &amp; Kitchen Tips <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="guide">
+        <p class="door__kicker">AI video &amp; creators</p>
+        <h3>SceneLabs AI Video &amp; Creator Tools</h3>
+        <p>Practical guides to AI video creation, AI tools for creators, workflows and how to keep your skills current. The articles cover writing prompts, planning shots and storyboards, keeping characters consistent, fixing common visual problems and preparing short videos for social platforms.</p>
+        <ul>
+          <li><a href="https://ai.getscenelabs.com/articles/ai-video-prompt-formula/">How to Write AI Video Prompts: Five-Part Formula</a></li>
+          <li><a href="https://ai.getscenelabs.com/articles/image-to-video-vs-text-to-video/">Image-to-Video vs Text-to-Video: When to Use Each</a></li>
+          <li><a href="https://ai.getscenelabs.com/articles/how-to-storyboard-a-15-second-ai-video-short/">How to Storyboard a 15-Second AI Video Short</a></li>
+          <li><a href="https://ai.getscenelabs.com/articles/keep-ai-characters-consistent-across-shots/">How to Keep an AI Character Consistent Across Shots</a></li>
+        </ul>
+        <a class="more" href="https://ai.getscenelabs.com/">Visit SceneLabs AI Video &amp; Creator Tools <span aria-hidden="true">&rarr;</span></a>
+      </article>
+    </div>
+    <h3 class="note">How to use this site</h3>
+    <p>Use the two doors above to watch our videos in the screening room or to see how to start a project with us. SceneLabs Picks collects the favourite tools and props of our followers. The written guides live on their own sites, linked from this page, so you can move easily between our videos and the articles. You can read more about who we are on the <a class="inline" href="/about/">About</a> page, or reach us through the <a class="inline" href="/contact/">Contact</a> page.</p>
+  </section>
   <footer>
     <span data-i18n="foot">SceneLabs · Dubai</span>
-    <a href="mailto:hello@getscenelabs.com">hello@getscenelabs.com</a>
+    <nav class="footnav" aria-label="Footer">
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="https://tips.getscenelabs.com/">Home &amp; Kitchen Tips</a>
+      <a href="https://ai.getscenelabs.com/">AI Video &amp; Creator Tools</a>
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="/terms/">Terms of Service</a>
+      <a href="/disclaimer/">Disclaimer</a>
+      <a href="mailto:hello@getscenelabs.com">hello@getscenelabs.com</a>
+    </nav>
   </footer>
 </div>
 <script>
