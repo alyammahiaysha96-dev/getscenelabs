@@ -55,6 +55,10 @@ jobs:
           done
           python3 patch_site.py site
           cp ads.txt site/ads.txt
+          # SceneLabs app icon (TikTok app review): same icon as favicon + header on /, /privacy/, /terms/
+          for f in app-icon.png favicon.ico favicon-32.png; do
+            base64 -d "icons_b64/$f.b64" > "site/$f"
+          done
           cp tiktok*.txt site/ 2>/dev/null || true
           echo "getscenelabs.com" > site/CNAME
           touch site/.nojekyll

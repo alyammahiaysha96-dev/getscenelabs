@@ -11,6 +11,10 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SceneLabs">
 <meta property="og:url" content="https://getscenelabs.com/">
+<link rel="icon" type="image/png" href="/app-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/app-icon.png">
 <link rel="canonical" href="https://getscenelabs.com/">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8529665419452618" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -77,6 +81,7 @@ header.top{
   padding:1.05rem 0 0.4rem;
 }
 .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:inherit;font-weight:700;letter-spacing:-.02em}
+.brand__icon{width:88px;height:88px;border-radius:16px;display:block;flex:none;object-fit:cover;border:1px solid rgba(216,180,106,.45)}
 .brand__dot{width:10px;height:10px;border-radius:50%;background:var(--rose);box-shadow:0 0 16px var(--rose);animation:blink 1.6s ease-in-out infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
 .brand em{font-style:normal;color:var(--gold)}
@@ -192,6 +197,7 @@ footer .footnav{display:flex;flex-wrap:wrap;gap:.3rem 1rem}
   <header class="top">
     <a class="brand" href="/" aria-label="SceneLabs">
       <span class="brand__dot" aria-hidden="true"></span>
+      <img class="brand__icon" src="/app-icon.png" alt="SceneLabs app icon" width="88" height="88">
       Scene<em>Labs</em>
     </a>
     <nav class="sitenav" aria-label="Site">
