@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SceneLabs Publisher | Schedule &amp; Publish TikTok Videos</title>
+<meta name="description" content="SceneLabs Publisher is a web app for creators to connect their TikTok account, upload a video, write a caption, choose who can view it, and publish or save it as a draft on TikTok.">
+<link rel="icon" type="image/png" href="/app-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/app-icon.png">
+<link rel="canonical" href="https://getscenelabs.com/publisher">
+<style>
+:root{--bg:#0f1115;--card:#171a21;--line:#262a33;--text:#e8e6e1;--muted:#9a958d;--gold:#d8b46a;--ok:#5fc28a;--err:#e27d7d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.6}
+a{color:var(--gold)}
+header.top{max-width:1080px;margin:0 auto;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:700;font-size:1.05rem}
+.brand img{width:48px;height:48px;border-radius:10px;border:1px solid rgba(216,180,106,.45)}
+.top nav{display:flex;gap:18px;font-size:.92rem}.top nav a{color:#cfcbc3;text-decoration:none}.top nav a:hover{color:var(--gold)}
+main{max-width:1080px;margin:0 auto;padding:10px 22px 60px}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;padding:36px 0 28px}
+.hero h1{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:3rem;line-height:1.1;margin:0 0 14px}
+.hero p.lead{font-size:1.12rem;color:#cfcbc3;margin:0 0 22px}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:10px;padding:13px 22px;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none}
+.btn.primary{background:#fff;color:#000}.btn.primary:hover{background:#f1f1f1}
+.btn.gold{background:var(--gold);color:#111}.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.tt{width:20px;height:20px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 6px;font-size:1.02rem}.card p{margin:0;color:var(--muted);font-size:.94rem}
+.side{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.side h2{margin:0 0 10px;font-size:1.2rem}.side ol{margin:0;padding-left:20px;color:#cfcbc3}.side li{margin:6px 0}
+.dash{display:none}
+.dash.on{display:block}
+.profile{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.profile img.av{width:64px;height:64px;border-radius:50%;background:#222;object-fit:cover}
+.profile .who b{display:block;font-size:1.15rem}.profile .who span{color:var(--muted)}
+.profile .spacer{flex:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input[type=text],select,textarea{width:100%;background:#0f1115;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit}
+textarea{min-height:96px;resize:vertical}
+.drop{border:2px dashed #343a46;border-radius:12px;padding:26px;text-align:center;color:var(--muted);cursor:pointer}
+.drop.over{border-color:var(--gold)}
+video.preview{width:100%;max-height:420px;border-radius:12px;background:#000;margin-top:12px;display:none}
+.checks{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px}.checks label{font-weight:500;margin:0;display:flex;gap:8px;align-items:center}
+.note{font-size:.88rem;color:var(--muted);margin-top:8px}
+.status{margin-top:14px;padding:12px 14px;border-radius:10px;background:#0f1115;border:1px solid var(--line);display:none}
+.status.on{display:block}.status.ok{border-color:var(--ok)}.status.err{border-color:var(--err)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.banner{margin:14px 0;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:none}.banner.on{display:block}
+footer{max-width:1080px;margin:0 auto;padding:20px 22px 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;display:flex;gap:16px;flex-wrap:wrap}
+footer a{color:#cfcbc3;text-decoration:none}
+@media (max-width:820px){.hero,.grid2,.features{grid-template-columns:1fr}.hero h1{font-size:2.3rem}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/publisher"><img src="/app-icon.png" alt="SceneLabs Publisher app icon" width="48" height="48">SceneLabs Publisher</a>
+  <nav aria-label="Site"><a href="/">SceneLabs</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/contact/">Contact</a></nav>
+</header>
+<main>
+  <div id="banner" class="banner" role="status"></div>
+
+  <!-- Public landing page -->
+  <section id="landing">
+    <div class="hero">
+      <div>
+        <h1>Publish your TikTok videos from one simple dashboard.</h1>
+        <p class="lead">SceneLabs Publisher lets creators connect their own TikTok account, upload a video, add a caption, choose who can view it, and publish it or send it to their TikTok drafts.</p>
+        <a id="loginBtn" class="btn primary" href="/publisher/auth">
+          <svg class="tt" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.6 5.82a4.28 4.28 0 0 1-1.05-2.82h-3.2v12.9a2.59 2.59 0 1 1-2.59-2.59c.27 0 .53.04.77.12V10.2a5.8 5.8 0 0 0-.77-.05 5.78 5.78 0 1 0 5.78 5.78V9.01a7.45 7.45 0 0 0 4.35 1.4V7.2a4.28 4.28 0 0 1-3.29-1.38z"/></svg>
+          Login with TikTok
+        </a>
+        <p class="note">You sign in on TikTok's own authorization page. We never see your TikTok password.</p>
+      </div>
+      <div class="side">
+        <h2>How it works</h2>
+        <ol>
+          <li>Click <b>Login with TikTok</b> and approve access.</li>
+          <li>Upload your video and write a caption.</li>
+          <li>Choose who can view the video.</li>
+          <li>Publish to TikTok, or send it to your TikTok drafts to finish in the app.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="features">
+      <div class="card"><h3>Official TikTok APIs</h3><p>Login uses TikTok Login Kit and posting uses the TikTok Content Posting API.</p></div>
+      <div class="card"><h3>You stay in control</h3><p>Nothing is posted until you choose the video, caption and visibility and press publish.</p></div>
+      <div class="card"><h3>Disconnect anytime</h3><p>Log out here, or remove SceneLabs Publisher from your TikTok app permissions whenever you want.</p></div>
+    </div>
+  </section>
+
+  <!-- Creator dashboard (shown after TikTok login) -->
+  <section id="dash" class="dash">
+    <div class="card profile">
+      <img id="avatar" class="av" alt="TikTok profile photo" src="/app-icon.png">
+      <div class="who"><b id="nickname">Creator</b><span id="username"></span></div>
+      <div class="spacer"></div>
+      <button id="logoutBtn" class="btn ghost" type="button">Log out</button>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3 style="margin-top:0">1. Choose your video</h3>
+        <div id="drop" class="drop" tabindex="0" role="button" aria-label="Choose a video file">Click to choose a video, or drag it here<br><small>MP4, MOV or WebM</small></div>
+        <input id="file" type="file" accept="video/mp4,video/quicktime,video/webm" hidden>
+        <video id="preview" class="preview" controls playsinline></video>
+        <p id="fileInfo" class="note"></p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">2. Caption and settings</h3>
+        <label for="caption">Caption</label>
+        <textarea id="caption" maxlength="2200" placeholder="Write your caption and hashtags"></textarea>
+        <label for="privacy">Who can view this video</label>
+        <select id="privacy"><option value="">Loading options…</option></select>
+        <div class="checks">
+          <label><input id="cComment" type="checkbox"> Allow comments</label>
+          <label><input id="cDuet" type="checkbox"> Allow Duet</label>
+          <label><input id="cStitch" type="checkbox"> Allow Stitch</label>
+        </div>
+        <p id="limits" class="note"></p>
+        <div class="actions">
+          <button id="publishBtn" class="btn gold" type="button">Publish to TikTok</button>
+          <button id="draftBtn" class="btn ghost" type="button">Send to TikTok drafts</button>
+        </div>
+        <div id="status" class="status" role="status"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>SceneLabs Publisher · SceneLabs</span>
+  <a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="mailto:hello@getscenelabs.com">hello@getscenelabs.com</a>
+</footer>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var PRIV_LABEL = { PUBLIC_TO_EVERYONE: 'Everyone', MUTUAL_FOLLOW_FRIENDS: 'Friends (mutual follows)', FOLLOWER_OF_CREATOR: 'Followers', SELF_ONLY: 'Only me (private)' };
+  var file = null, creator = null;
+
+  function banner(msg, kind){ var b = $('banner'); b.textContent = msg; b.className = 'banner on' + (kind ? ' ' + kind : ''); }
+  function status(msg, kind){ var s = $('status'); s.textContent = msg; s.className = 'status on' + (kind ? ' ' + kind : ''); }
+
+  var q = new URLSearchParams(location.search);
+  if (q.get('login') === 'error') banner('TikTok login was not completed: ' + (q.get('reason') || 'please try again') + '.', 'err');
+  if (q.get('logout') === '1') banner('You have been logged out.');
+
+  function api(path, opts){
+    return fetch(path, Object.assign({ credentials: 'same-origin' }, opts || {})).then(function(r){
+      return r.json().catch(function(){ return {}; }).then(function(j){ j.__http = r.status; return j; });
+    });
+  }
+
+  function showDashboard(c){
+    creator = c;
+    $('landing').style.display = 'none';
+    $('dash').className = 'dash on';
+    $('nickname').textContent = c.creator_nickname || 'Creator';
+    $('username').textContent = c.creator_username ? '@' + c.creator_username : '';
+    if (c.creator_avatar_url) $('avatar').src = c.creator_avatar_url;
+    var sel = $('privacy'); sel.innerHTML = '';
+    var opts = c.privacy_level_options || [];
+    var ph = document.createElement('option'); ph.value = ''; ph.textContent = 'Select who can view this video'; sel.appendChild(ph);
+    opts.forEach(function(p){ var o = document.createElement('option'); o.value = p; o.textContent = PRIV_LABEL[p] || p; sel.appendChild(o); });
+    $('cComment').disabled = !!c.comment_disabled; $('cDuet').disabled = !!c.duet_disabled; $('cStitch').disabled = !!c.stitch_disabled;
+    if (c.max_video_post_duration_sec) $('limits').textContent = 'Maximum video length for this account: ' + c.max_video_post_duration_sec + ' seconds.';
+  }
+
+  api('/publisher/api/me').then(function(j){
+    if (j && j.connected && j.creator) showDashboard(j.creator);
+  }).catch(function(){});
+
+  $('logoutBtn').addEventListener('click', function(){
+    api('/publisher/api/logout', { method: 'POST' }).finally(function(){ location.href = '/publisher?logout=1'; });
+  });
+
+  var drop = $('drop'), input = $('file');
+  drop.addEventListener('click', function(){ input.click(); });
+  drop.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); } });
+  drop.addEventListener('dragover', function(e){ e.preventDefault(); drop.classList.add('over'); });
+  drop.addEventListener('dragleave', function(){ drop.classList.remove('over'); });
+  drop.addEventListener('drop', function(e){ e.preventDefault(); drop.classList.remove('over'); if (e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]); });
+  input.addEventListener('change', function(){ if (input.files[0]) setFile(input.files[0]); });
+  function setFile(f){
+    file = f;
+    var v = $('preview'); v.src = URL.createObjectURL(f); v.style.display = 'block';
+    $('fileInfo').textContent = f.name + ' · ' + (f.size / 1048576).toFixed(1) + ' MB';
+  }
+
+  function send(mode){
+    if (!file) return status('Please choose a video first.', 'err');
+    var privacy = $('privacy').value;
+    if (mode === 'direct' && !privacy) return status('Please choose who can view this video.', 'err');
+    if (file.size > 64 * 1048576) return status('This video is larger than 64 MB. Please use a smaller file.', 'err');
+    var fd = new FormData();
+    fd.append('video', file, file.name);
+    fd.append('mode', mode);
+    fd.append('caption', $('caption').value);
+    fd.append('privacy_level', privacy);
+    fd.append('allow_comment', $('cComment').checked ? '1' : '0');
+    fd.append('allow_duet', $('cDuet').checked ? '1' : '0');
+    fd.append('allow_stitch', $('cStitch').checked ? '1' : '0');
+    $('publishBtn').disabled = true; $('draftBtn').disabled = true;
+    status('Uploading your video to TikTok…');
+    api('/publisher/api/publish', { method: 'POST', body: fd }).then(function(j){
+      if (!j.publish_id) throw new Error(j.error || ('Upload failed (HTTP ' + j.__http + ')'));
+      status('Upload received by TikTok. Checking processing status…');
+      poll(j.publish_id, mode, 0);
+    }).catch(function(e){
+      status(e.message, 'err'); $('publishBtn').disabled = false; $('draftBtn').disabled = false;
+    });
+  }
+  function poll(id, mode, n){
+    api('/publisher/api/status?publish_id=' + encodeURIComponent(id)).then(function(j){
+      var st = j.status || '';
+      if (st === 'PUBLISH_COMPLETE') return done('Your video was published to TikTok.');
+      if (st === 'SEND_TO_USER_INBOX') return done('Your video was sent to your TikTok drafts. Open the TikTok app inbox to finish posting it.');
+      if (st === 'FAILED') return fail('TikTok could not process this video' + (j.fail_reason ? ': ' + j.fail_reason : '') + '.');
+      if (n > 40) return done('Your video was uploaded and TikTok is still processing it (status: ' + (st || 'processing') + ').');
+      setTimeout(function(){ poll(id, mode, n + 1); }, 3000);
+    }).catch(function(){ if (n > 40) return fail('Could not check the status.'); setTimeout(function(){ poll(id, mode, n + 1); }, 3000); });
+  }
+  function done(m){ status(m, 'ok'); $('publishBtn').disabled = false; $('draftBtn').disabled = false; }
+  function fail(m){ status(m, 'err'); $('publishBtn').disabled = false; $('draftBtn').disabled = false; }
+  $('publishBtn').addEventListener('click', function(){ send('direct'); });
+  $('draftBtn').addEventListener('click', function(){ send('draft'); });
+})();
+</script>
+</body>
+</html>
