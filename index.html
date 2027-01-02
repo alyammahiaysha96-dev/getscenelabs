@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SceneLabs</title>
+<meta name="description" content="SceneLabs creates AI video ads and Pixar-style 3D story videos. Watch the work, start a project, or browse the prop room.">
+<meta name="theme-color" content="#0b0607">
+<meta property="og:title" content="SceneLabs">
+<meta property="og:description" content="AI video ads and Pixar-style 3D story videos. Everyday things, given a voice.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SceneLabs">
+<meta property="og:url" content="https://getscenelabs.com/">
+<link rel="icon" type="image/png" href="/app-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/app-icon.png">
+<link rel="canonical" href="https://getscenelabs.com/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8529665419452618" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script>
+(function(){try{var q=new URLSearchParams(location.search).get("lang"),l=(q==="ar"||q==="en")?q:localStorage.getItem("sl_lang");if(l==="ar"){document.documentElement.lang="ar";document.documentElement.dir="rtl";}}catch(e){}})();
+</script>
+<style>
+:root{
+  --bg:#0b0607; --ink:#f4e9e1; --muted:#b9a39a; --blush:#efd3c6; --beige:#e3cdb6;
+  --maroon:#5c1020; --gold:#c9a36a; --rose:#ff5d73; --teal:#3ee6c4;
+  --serif:"Instrument Serif","Times New Roman",serif;
+  --sans:"Manrope",system-ui,sans-serif;
+  --ar:"IBM Plex Sans Arabic","Tajawal",system-ui,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink)}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  min-height:100dvh;
+  overflow-x:hidden;
+  isolation:isolate;
+}
+html[lang=ar] body{font-family:var(--ar),var(--sans)}
+html[lang=ar]{--sans:"IBM Plex Sans Arabic","Tajawal",system-ui,sans-serif;--serif:"Instrument Serif","Amiri","Times New Roman",serif}
+html[lang=ar] .serif{font-style:normal;letter-spacing:0}
+.bg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  background:
+    radial-gradient(70vmax 50vmax at 50% -10%,rgba(125,28,48,.45),transparent 70%),
+    radial-gradient(40vmax 40vmax at 110% 90%,rgba(201,163,106,.16),transparent 65%),
+    radial-gradient(36vmax 36vmax at -10% 80%,rgba(255,93,115,.12),transparent 60%),
+    var(--bg);
+}
+.bg__glow{
+  position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(60px);
+  background:rgba(125,28,48,.35);top:-20vmax;left:20%;
+  animation:drift 16s var(--ease) infinite alternate;
+}
+.bg__glow--2{
+  background:rgba(201,163,106,.14);top:auto;bottom:-18vmax;left:auto;right:-8vmax;
+  animation-duration:22s;animation-direction:alternate-reverse;
+}
+@keyframes drift{from{transform:translate3d(-4%,2%,0) scale(1)}to{transform:translate3d(6%,-3%,0) scale(1.08)}}
+.grain,.scan{
+  position:fixed;inset:0;z-index:1;pointer-events:none;
+}
+.grain{
+  opacity:.14;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .7 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation:grain 1.2s steps(4) infinite;
+}
+@keyframes grain{0%,100%{transform:translate(0,0)}25%{transform:translate(-1%,1%)}50%{transform:translate(1%,-1%)}75%{transform:translate(-1%,0)}}
+.scan{
+  opacity:.07;
+  background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.45) 3px);
+}
+.wrap{position:relative;z-index:2;min-height:100dvh;display:flex;flex-direction:column;padding:0 clamp(1.1rem,4vw,3rem) 2.2rem}
+header.top{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:1.05rem 0 0.4rem;
+}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:inherit;font-weight:700;letter-spacing:-.02em}
+.brand__icon{width:88px;height:88px;border-radius:16px;display:block;flex:none;object-fit:cover;border:1px solid rgba(216,180,106,.45)}
+.brand__dot{width:10px;height:10px;border-radius:50%;background:var(--rose);box-shadow:0 0 16px var(--rose);animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+.brand em{font-style:normal;color:var(--gold)}
+.top__end{display:flex;align-items:center;gap:.75rem}
+.onair{display:flex;align-items:center;gap:.4rem;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.onair__led{width:7px;height:7px;border-radius:50%;background:#ff3044;box-shadow:0 0 10px #ff3044;animation:blink 1.2s ease-in-out infinite}
+.lang{display:flex;background:rgba(255,255,255,.05);border:1px solid rgba(244,233,225,.12);border-radius:999px;padding:3px}
+.lang__btn{min-width:38px;height:28px;padding:0 10px;border:0;background:transparent;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--muted);cursor:pointer;font-family:var(--sans)}
+.lang__btn[lang=ar]{font-family:"Tajawal",var(--ar);font-size:13px;letter-spacing:0;font-weight:500}
+.lang__btn:hover{color:var(--blush)}
+.lang__btn.on{background:var(--blush);color:#3b0a14}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:2.2rem 0 1.2rem;max-width:1180px;width:100%;margin:0 auto}
+.eyebrow{margin:0 0 .8rem;color:var(--gold);letter-spacing:.16em;text-transform:uppercase;font-size:12px;font-weight:600}
+html[lang=ar] .eyebrow{letter-spacing:0;text-transform:none;font-size:14px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,7vw,5.4rem);line-height:1.02;margin:0 0 1rem;max-width:14ch}
+h1 em{font-style:italic;color:var(--blush)}
+html[lang=ar] h1{line-height:1.25;max-width:16ch}
+.lede{margin:0 0 2.4rem;max-width:34rem;color:var(--muted);font-size:clamp(1.02rem,2vw,1.2rem);line-height:1.7}
+.doors{display:grid;grid-template-columns:1.05fr 1.05fr;gap:1.1rem}
+.door{
+  position:relative;display:flex;flex-direction:column;justify-content:flex-end;
+  min-height:280px;padding:1.6rem 1.5rem 1.4rem;border-radius:22px;text-decoration:none;color:inherit;
+  border:1px solid rgba(244,233,225,.12);
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.03),rgba(11,6,7,.2) 45%,rgba(11,6,7,.55)),
+    radial-gradient(80% 80% at 100% 0%,rgba(201,163,106,.16),transparent 60%),
+    rgba(255,255,255,.03);
+  overflow:hidden;
+  transform:translateY(18px);opacity:0;
+  animation:rise .9s var(--ease) forwards;
+  transition:transform .5s var(--ease),border-color .4s,box-shadow .4s;
+}
+.door:nth-child(2){animation-delay:.12s}
+.door--work{background:
+    linear-gradient(180deg,rgba(255,255,255,.03),rgba(11,6,7,.28) 50%,rgba(11,6,7,.62)),
+    radial-gradient(90% 80% at 0% 0%,rgba(255,93,115,.2),transparent 62%),
+    rgba(255,255,255,.03);
+}
+.door:hover,.door:focus-visible{
+  transform:translateY(-6px);
+  border-color:rgba(239,211,198,.4);
+  box-shadow:0 24px 50px rgba(0,0,0,.35),0 0 0 1px rgba(201,163,106,.18);
+}
+.door__glow{position:absolute;inset:auto -20% -40% auto;width:70%;height:80%;background:radial-gradient(circle,rgba(201,163,106,.22),transparent 70%);pointer-events:none;transition:opacity .4s}
+.door--work .door__glow{background:radial-gradient(circle,rgba(255,93,115,.25),transparent 70%);inset:auto auto -40% -20%}
+.door:hover .door__glow{opacity:1;transform:scale(1.08)}
+.door__kicker{position:relative;z-index:1;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 .55rem;font-weight:700}
+html[lang=ar] .door__kicker{letter-spacing:0;text-transform:none;font-size:13px}
+.door h2{position:relative;z-index:1;font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.6rem);font-weight:400;margin:0 0 .5rem;line-height:1.1}
+html[lang=ar] .door h2{line-height:1.35}
+.door p{position:relative;z-index:1;margin:0 0 1.2rem;color:var(--muted);line-height:1.65;max-width:28ch}
+.door__go{position:relative;z-index:1;display:inline-flex;align-items:center;gap:.4rem;font-weight:700;color:var(--blush)}
+.door__go span{transition:transform .35s var(--ease);display:inline-block}
+html[dir=ltr] .door:hover .door__go span{transform:translateX(5px)}
+html[dir=rtl] .door:hover .door__go span{transform:translateX(-5px)}
+.picks{
+  margin-top:1.8rem;text-align:center;opacity:0;animation:rise .9s var(--ease) .28s forwards;
+}
+.picks a{
+  display:inline-flex;flex-direction:column;align-items:center;gap:.25rem;
+  text-decoration:none;color:var(--muted);font-size:.92rem;padding:.7rem 1rem;border-radius:14px;
+  transition:color .3s,background .3s;
+}
+.picks a:hover,.picks a:focus-visible{color:var(--ink);background:rgba(255,255,255,.04)}
+.picks strong{font-weight:600;font-size:.95rem;color:var(--beige)}
+.picks small{font-size:.8rem;opacity:.8}
+footer{
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem;
+  padding-top:1.4rem;border-top:1px solid rgba(244,233,225,.1);
+  color:var(--muted);font-size:.85rem;
+}
+footer a{color:inherit;text-decoration:none}
+footer a:hover{color:var(--blush)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (max-width:760px){
+  .doors{grid-template-columns:1fr}
+  .door{min-height:230px}
+  .onair{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .door,.picks{opacity:1;transform:none}
+}
+
+/* editorial guides + site navigation (added for AdSense readiness) */
+.sitenav{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;align-items:center;font-size:.86rem}
+.sitenav a{color:var(--muted);text-decoration:none;padding:.2rem 0}
+.sitenav a:hover,.sitenav a:focus-visible{color:var(--blush)}
+header.top{flex-wrap:wrap}
+.guides{max-width:1180px;width:100%;margin:1.5rem auto 2.5rem;padding-top:2.4rem;border-top:1px solid rgba(244,233,225,.1)}
+.guides h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4vw,2.8rem);margin:0 0 .8rem;line-height:1.15}
+.guides h3{font-family:var(--serif);font-weight:400;font-size:1.6rem;margin:.2rem 0 .6rem}
+.guides p{color:var(--muted);line-height:1.75;margin:0 0 1rem;max-width:62ch}
+.guides .intro{font-size:1.05rem}
+.guides__grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-top:1.4rem}
+.guide{border:1px solid rgba(244,233,225,.12);border-radius:22px;padding:1.6rem 1.5rem;background:rgba(255,255,255,.03)}
+.guide ul{list-style:none;padding:0;margin:.4rem 0 1.1rem}
+.guide li{border-top:1px solid rgba(244,233,225,.08)}
+.guide li a{display:block;padding:.6rem 0;color:var(--ink);text-decoration:none}
+.guide li a:hover,.guide li a:focus-visible{color:var(--blush)}
+.guide .more{display:inline-flex;gap:.4rem;font-weight:700;color:var(--blush);text-decoration:none}
+.guides .note{margin-top:1.8rem}
+.guides a.inline{color:var(--beige)}
+footer .footnav{display:flex;flex-wrap:wrap;gap:.3rem 1rem}
+@media (max-width:760px){.guides__grid{grid-template-columns:1fr}.sitenav{font-size:.8rem;gap:.25rem .8rem}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><span class="bg__glow"></span><span class="bg__glow bg__glow--2"></span></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="scan" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/" aria-label="SceneLabs">
+      <span class="brand__dot" aria-hidden="true"></span>
+      <img class="brand__icon" src="/app-icon.png" alt="SceneLabs app icon" width="88" height="88">
+      Scene<em>Labs</em>
+    </a>
+    <nav class="sitenav" aria-label="Site">
+      <a href="/about/">About</a>
+      <a href="https://tips.getscenelabs.com/">Home &amp; Kitchen Tips</a>
+      <a href="https://ai.getscenelabs.com/">AI Video &amp; Creator Tools</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="top__end">
+      <div class="onair"><span class="onair__led" aria-hidden="true"></span><span data-i18n="onair">Now screening</span></div>
+      <div class="lang" role="group" aria-label="Language / اللغة">
+        <button type="button" class="lang__btn" data-lang="en" lang="en" aria-label="English">EN</button>
+        <button type="button" class="lang__btn" data-lang="ar" lang="ar" aria-label="العربية">عربي</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <p class="eyebrow" data-i18n="eyebrow">AI video ads &amp; Pixar-style 3D stories</p>
+    <h1 class="serif" data-i18n="headline">Everyday things, <em>given a voice.</em></h1>
+    <p class="lede" data-i18n="lede">Step in, watch the reel, or start a project. Objects become characters, and a product can be the hero of the scene.</p>
+    <div class="doors">
+      <a class="door door--watch" href="/tv/">
+        <span class="door__glow" aria-hidden="true"></span>
+        <p class="door__kicker" data-i18n="d1k">The screening room</p>
+        <h2 data-i18n="d1t">Watch our work</h2>
+        <p data-i18n="d1p">Pick up the remote and flip through AI video ads and 3D story films.</p>
+        <span class="door__go"><span data-i18n="d1g">Enter the room</span> <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="door door--work" href="/studio/">
+        <span class="door__glow" aria-hidden="true"></span>
+        <p class="door__kicker" data-i18n="d2k">Start a project</p>
+        <h2 data-i18n="d2t">Work with us</h2>
+        <p data-i18n="d2p">See the story, the work, and how to get in touch.</p>
+        <span class="door__go"><span data-i18n="d2g">Open the page</span> <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+    <p class="picks">
+      <a href="https://go.getscenelabs.com/">
+        <strong data-i18n="picksT">SceneLabs Picks</strong>
+        <small data-i18n="picksP">Favorite tools and props for followers</small>
+      </a>
+    </p>
+  </main>
+  <section class="guides" aria-labelledby="guides-title">
+    <p class="eyebrow">SceneLabs guides</p>
+    <h2 id="guides-title">Practical guides from SceneLabs</h2>
+    <p class="intro">SceneLabs makes short, original videos with AI tools, including AI video ads and 3D story videos in which everyday objects become characters. Alongside that creative work, we publish two free written guides. They turn what we learn while planning, making and checking our videos, and while testing everyday household routines, into clear step-by-step articles that anyone can read without signing up.</p>
+    <p>Each guide is written for a specific question and organised so you can find the answer quickly. Articles explain the steps, the reasons behind them and the mistakes to avoid, and they are updated when something changes. If you spot an error or have a topic you would like us to cover, write to <a class="inline" href="mailto:hello@getscenelabs.com">hello@getscenelabs.com</a>.</p>
+    <div class="guides__grid">
+      <article class="guide">
+        <p class="door__kicker">Home &amp; kitchen</p>
+        <h3>SceneLabs Home &amp; Kitchen Tips</h3>
+        <p>Practical guides to home cleaning, kitchen cleaning and everyday life hacks. Each article explains the method step by step, how long it takes, what to avoid and the safety notes that matter, such as unplugging appliances, letting hot parts cool and never mixing cleaning products.</p>
+        <ul>
+          <li><a href="https://tips.getscenelabs.com/articles/how-to-clean-an-air-fryer/">How to Clean an Air Fryer After Every Use</a></li>
+          <li><a href="https://tips.getscenelabs.com/articles/organise-a-fridge-so-food-lasts-longer/">How to Organise Fridge Space So Food Lasts</a></li>
+          <li><a href="https://tips.getscenelabs.com/articles/keep-herbs-fresh/">How to Keep Herbs Fresh Longer</a></li>
+          <li><a href="https://tips.getscenelabs.com/articles/how-to-store-bread/">How to Store Bread So It Stays Fresh</a></li>
+        </ul>
+        <a class="more" href="https://tips.getscenelabs.com/">Visit SceneLabs Home &amp; Kitchen Tips <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="guide">
+        <p class="door__kicker">AI video &amp; creators</p>
+        <h3>SceneLabs AI Video &amp; Creator Tools</h3>
+        <p>Practical guides to AI video creation, AI tools for creators, workflows and how to keep your skills current. The articles cover writing prompts, planning shots and storyboards, keeping characters consistent, fixing common visual problems and preparing short videos for social platforms.</p>
+        <ul>
+          <li><a href="https://ai.getscenelabs.com/articles/ai-video-prompt-formula/">How to Write AI Video Prompts: Five-Part Formula</a></li>
+          <li><a href="https://ai.getscenelabs.com/articles/image-to-video-vs-text-to-video/">Image-to-Video vs Text-to-Video: When to Use Each</a></li>
+          <li><a href="https://ai.getscenelabs.com/articles/how-to-storyboard-a-15-second-ai-video-short/">How to Storyboard a 15-Second AI Video Short</a></li>
+          <li><a href="https://ai.getscenelabs.com/articles/keep-ai-characters-consistent-across-shots/">How to Keep an AI Character Consistent Across Shots</a></li>
+        </ul>
+        <a class="more" href="https://ai.getscenelabs.com/">Visit SceneLabs AI Video &amp; Creator Tools <span aria-hidden="true">&rarr;</span></a>
+      </article>
+    </div>
+    <h3 class="note">How to use this site</h3>
+    <p>Use the two doors above to watch our videos in the screening room or to see how to start a project with us. SceneLabs Picks collects the favourite tools and props of our followers. The written guides live on their own sites, linked from this page, so you can move easily between our videos and the articles. You can read more about who we are on the <a class="inline" href="/about/">About</a> page, or reach us through the <a class="inline" href="/contact/">Contact</a> page.</p>
+  </section>
+  <footer>
+    <span data-i18n="foot">SceneLabs · Dubai</span>
+    <nav class="footnav" aria-label="Footer">
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="https://tips.getscenelabs.com/">Home &amp; Kitchen Tips</a>
+      <a href="https://ai.getscenelabs.com/">AI Video &amp; Creator Tools</a>
+      <a href="/publisher">SceneLabs Publisher</a>
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="/terms/">Terms of Service</a>
+      <a href="/disclaimer/">Disclaimer</a>
+      <a href="mailto:hello@getscenelabs.com">hello@getscenelabs.com</a>
+    </nav>
+  </footer>
+</div>
+<script>
+(function(){
+  var I18N = {
+    en: {
+      onair:"Now screening",
+      eyebrow:"AI video ads & Pixar-style 3D stories",
+      headline:"Everyday things, <em>given a voice.</em>",
+      lede:"Step in, watch the reel, or start a project. Objects become characters, and a product can be the hero of the scene.",
+      d1k:"The screening room", d1t:"Watch our work",
+      d1p:"Pick up the remote and flip through AI video ads and 3D story films.",
+      d1g:"Enter the room",
+      d2k:"Start a project", d2t:"Work with us",
+      d2p:"See the story, the work, and how to get in touch.",
+      d2g:"Open the page",
+      picksT:"SceneLabs Picks", picksP:"Favorite tools and props for followers",
+      foot:"SceneLabs · Dubai"
+    },
+    ar: {
+      onair:"يعرض الآن",
+      eyebrow:"إعلانات فيديو بالذكاء الاصطناعي وقصص ثلاثية الأبعاد بستايل Pixar",
+      headline:"الأشياء اليومية، <em>نعطيها صوتاً.</em>",
+      lede:"ادخل، شاهد الشغل، أو ابدأ مشروعاً. الأشياء تصير شخصيات، والمنتج يقدر يكون بطل المشهد.",
+      d1k:"غرفة العرض", d1t:"شوف شغلنا",
+      d1p:"خذ الريموت وقلّب بين إعلانات الفيديو وأفلام القصص الثلاثية الأبعاد.",
+      d1g:"ادخل الغرفة",
+      d2k:"ابدأ مشروع", d2t:"اشتغل معانا",
+      d2p:"اطلع على القصة والشغل وطريقة التواصل.",
+      d2g:"افتح الصفحة",
+      picksT:"مفضلات SceneLabs", picksP:"أدوات وقطع مفضلة للمتابعين",
+      foot:"SceneLabs · دبي"
+    }
+  };
+  function apply(lang){
+    var pack = I18N[lang] || I18N.en;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var key = el.getAttribute("data-i18n");
+      if (pack[key] != null) el.innerHTML = pack[key];
+    });
+    document.querySelectorAll(".lang__btn").forEach(function(btn){
+      btn.classList.toggle("on", btn.getAttribute("data-lang") === lang);
+    });
+    try { localStorage.setItem("sl_lang", lang); } catch(e){}
+    var arrows = document.querySelectorAll(".door__go span[aria-hidden]");
+    arrows.forEach(function(s){ s.textContent = lang === "ar" ? "←" : "→"; });
+  }
+  var start = document.documentElement.lang === "ar" ? "ar" : "en";
+  apply(start);
+  document.querySelectorAll(".lang__btn").forEach(function(btn){
+    btn.addEventListener("click", function(){ apply(btn.getAttribute("data-lang")); });
+  });
+})();
+</script>
+</body>
+</html>
